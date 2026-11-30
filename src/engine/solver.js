@@ -272,6 +272,7 @@ export function evaluateScenario(
   // Matrices (row i = input material i, col j = output material j, units of i per 1 unit of j)
   const ARecipe = new Float64Array(n * n);
   const AUpkeep = new Float64Array(n * n);
+  const ACostCoeff = new Float64Array(n * n);
   const ATotal = new Float64Array(n * n);
 
   // Per-unit non-recipe-input opex vector & fair-value value-added vector
@@ -331,6 +332,7 @@ export function evaluateScenario(
       if (i === undefined || inpQty <= 0) continue;
       const coeff = inpQty / outQty;
       ARecipe[i * n + j] += coeff;
+      ACostCoeff[i * n + j] += coeff;
       ATotal[i * n + j] += coeff;
       APricePassThrough[i * n + j] += coeff / Math.max(0.1, 1 - feeRate);
 
@@ -358,6 +360,7 @@ export function evaluateScenario(
         if (i === undefined || rateHr <= 0) continue;
         const coeff = rateHr / outputPerHour;
         AUpkeep[i * n + j] += coeff;
+        ACostCoeff[i * n + j] += coeff;
         if (sinkConfig.includeUpkeepInDemandLoop !== false) {
           ATotal[i * n + j] += coeff;
           APricePassThrough[i * n + j] += coeff / Math.max(0.1, 1 - feeRate);
@@ -552,6 +555,9 @@ export function evaluateScenario(
     prices,
     refPrices,
     upkeepCoeffs,
+    ACostCoeff,
+    ATotal,
+    dFinalVec,
     unitEconomicsByMat,
     embodiedOpexByMat: new Map(
       gameData.materials.map((m, idx) => [m.id, embodiedSolve.ok ? embodiedSolve.x[idx] : 0])
@@ -575,6 +581,200 @@ export function evaluateScenario(
     },
     graph,
   };
+}
+
+/**
+ * Simulate demand-driven source material & intermediate market price shifts + bounds:
+ * - Tier 1 bounded by NPC Hub Reserve [bid_cents, ask_cents]
+ * - Tier 2–5 bounded by [0.25× ref, 4× ref]
+ * - Propagates both direct capacity scarcity (θ_i^ε_i) and partial upstream cost pass-through (γ)
+ */
+function simulateMarketScarcityPrices(
+  baseline,
+  proposed,
+  modifiedGameData,
+  market,
+  sinkConfig,
+  draft
+) {
+  const n = modifiedGameData.materials.length;
+  const feeRate = Number(modifiedGameData.rules?.fee ?? 0.02);
+  const scarcityCfg = {
+    outputMaintenanceMode: 'maintain_final_sinks',
+    elasticityStrength: 0.65,
+    costPassThrough: 0.55,
+    ...(sinkConfig?.scarcity || {}),
+  };
+
+  const strength = Math.max(0, Number(scarcityCfg.elasticityStrength) || 0);
+  const passThrough = Math.min(1, Math.max(0, Number(scarcityCfg.costPassThrough ?? 0.55)));
+  const draftLevelsByMat = new Map(
+    (draft?.materials || []).map((dm) => [dm.id, dm.levels != null ? Number(dm.levels) : 0])
+  );
+
+  const basePriceVec = new Float64Array(n);
+  const minCents = new Float64Array(n);
+  const maxCents = new Float64Array(n);
+  const baseLevels = new Float64Array(n);
+  const installedSupplyHr = new Float64Array(n);
+  const baseUnitCost = new Float64Array(n);
+
+  for (let j = 0; j < n; j++) {
+    const m = modifiedGameData.materials[j];
+    const pBase = proposed.prices.get(m.id) || m.ref_cents || 100;
+    basePriceVec[j] = pBase;
+    const ref = m.ref_cents || pBase;
+    const mkt = market?.[m.id];
+
+    if (m.tier === 1) {
+      const bid = mkt?.bid_cents ?? Math.round(ref * 0.5);
+      const hubAsk = m.ask_cents ?? mkt?.ask_cents ?? Math.round(ref * 1.25);
+      minCents[j] = Math.min(pBase, Math.max(1, Math.round(bid)));
+      maxCents[j] = Math.max(pBase, Math.round(hubAsk));
+    } else {
+      minCents[j] = Math.min(pBase, Math.max(1, Math.round(ref * 0.25)));
+      maxCents[j] = Math.max(pBase, Math.round(ref * 4));
+    }
+
+    const bDem = baseline.demandByMat.get(m.id);
+    const bLvl = bDem ? bDem.requiredLevels : (draftLevelsByMat.get(m.id) || 0);
+    baseLevels[j] = bLvl;
+
+    const propUe = proposed.unitEconomicsByMat.get(m.id);
+    installedSupplyHr[j] = bLvl * (propUe?.outputPerHour || 0);
+
+    const baseUe = baseline.unitEconomicsByMat.get(m.id);
+    if (baseUe && baseUe.hasRecipe && baseUe.outputPerHour > 0) {
+      const p = baseUe.partsCentsPerHour;
+      baseUnitCost[j] =
+        (p.inputs + p.crew + p.power + p.kits + p.haul) / baseUe.outputPerHour;
+    } else {
+      let c = 0;
+      for (let i = 0; i < n; i++) {
+        c += proposed.ACostCoeff[i * n + j] * (proposed.prices.get(modifiedGameData.materials[i].id) || 0);
+      }
+      baseUnitCost[j] = c;
+    }
+  }
+
+  // Day-1 demand if all existing buildings keep running their baseline levels L_base
+  const day1DemandHr = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    let sum = proposed.dFinalVec[i];
+    for (let j = 0; j < n; j++) {
+      sum += proposed.ATotal[i * n + j] * installedSupplyHr[j];
+    }
+    day1DemandHr[i] = sum;
+  }
+
+  const pressureRatio = new Float64Array(n);
+  const exponent = new Float64Array(n);
+  const targetDemandHr = new Float64Array(n);
+
+  for (let i = 0; i < n; i++) {
+    const m = modifiedGameData.materials[i];
+    const propDem = proposed.demandByMat.get(m.id);
+    const activeDem =
+      scarcityCfg.outputMaintenanceMode === 'fixed_building_levels'
+        ? day1DemandHr[i]
+        : (propDem?.totalUnitsPerHour || 0);
+    targetDemandHr[i] = activeDem;
+
+    if (activeDem < 1e-6 && installedSupplyHr[i] < 1e-6) {
+      pressureRatio[i] = 1.0;
+    } else if (installedSupplyHr[i] < 1e-6) {
+      pressureRatio[i] = 8.0;
+    } else {
+      pressureRatio[i] = Math.min(20.0, Math.max(0.15, activeDem / installedSupplyHr[i]));
+    }
+
+    const r = proposed.graph.nodesById.get(m.id)?.recipe;
+    if (!r) {
+      exponent[i] = 0.5 * strength;
+    } else if (r.deposit || r.needs) {
+      exponent[i] = (m.tier >= 3 ? 0.85 : 0.65) * strength;
+    } else if (
+      m.industry === 'extraction' ||
+      m.industry === 'agriculture' ||
+      Object.keys(r.inputs || {}).length === 0
+    ) {
+      exponent[i] = (m.tier === 1 ? 0.38 : 0.60) * strength;
+    } else {
+      exponent[i] = 0.25 * strength;
+    }
+  }
+
+  // Damped fixed-point solver for bounded market-clearing prices
+  const simP = Float64Array.from(basePriceVec);
+  const rawUnclamped = Float64Array.from(basePriceVec);
+  const nextP = new Float64Array(n);
+
+  for (let iter = 0; iter < 24; iter++) {
+    for (let j = 0; j < n; j++) {
+      const m = modifiedGameData.materials[j];
+      const propUe = proposed.unitEconomicsByMat.get(m.id);
+      const scarcityShift = basePriceVec[j] * Math.pow(pressureRatio[j], exponent[j]);
+
+      let targetP = scarcityShift;
+      if (propUe?.hasRecipe) {
+        let propUnitCost = 0;
+        for (let i = 0; i < n; i++) {
+          const coeff = proposed.ACostCoeff[i * n + j];
+          if (coeff > 0) propUnitCost += coeff * simP[i];
+        }
+        const deltaUnitCost = propUnitCost - baseUnitCost[j];
+        targetP = scarcityShift + passThrough * (deltaUnitCost / Math.max(0.1, 1 - feeRate));
+      }
+
+      rawUnclamped[j] = targetP;
+      const clamped = Math.min(maxCents[j], Math.max(minCents[j], targetP));
+      nextP[j] = simP[j] + 0.7 * (clamped - simP[j]);
+    }
+    simP.set(nextP);
+  }
+
+  const byMat = new Map();
+  for (let j = 0; j < n; j++) {
+    const m = modifiedGameData.materials[j];
+    const propUe = proposed.unitEconomicsByMat.get(m.id);
+    const priceCents = simP[j];
+    let scarcityNetHr = 0;
+    let scarcityInputUpkeepHr = 0;
+    let scarcitySalesHr = 0;
+
+    if (propUe?.hasRecipe) {
+      let unitCost = 0;
+      for (let i = 0; i < n; i++) {
+        const coeff = proposed.ACostCoeff[i * n + j];
+        if (coeff > 0) unitCost += coeff * simP[i];
+      }
+      scarcitySalesHr = propUe.outputPerHour * priceCents * (1 - feeRate);
+      scarcityInputUpkeepHr = propUe.outputPerHour * unitCost;
+      scarcityNetHr = scarcitySalesHr - scarcityInputUpkeepHr;
+    }
+
+    const cappedAtHubAsk = m.tier === 1 && rawUnclamped[j] > maxCents[j] + 0.5;
+    const flooredAtHubBid = m.tier === 1 && rawUnclamped[j] < minCents[j] - 0.5;
+    const cappedAt4xRef = m.tier >= 2 && rawUnclamped[j] > maxCents[j] + 0.5;
+
+    byMat.set(m.id, {
+      simMarketPriceCents: priceCents,
+      minPriceCents: minCents[j],
+      maxPriceCents: maxCents[j],
+      pressureRatio: pressureRatio[j],
+      installedSupplyHr: installedSupplyHr[j],
+      day1DemandHr: day1DemandHr[j],
+      activeTargetDemandHr: targetDemandHr[j],
+      scarcityNetCentsPerHour: scarcityNetHr,
+      scarcityVsTarget:
+        propUe?.targetCentsPerHour > 0 ? scarcityNetHr / propUe.targetCentsPerHour - 1 : 0,
+      cappedAtHubAsk,
+      flooredAtHubBid,
+      cappedAt4xRef,
+    });
+  }
+
+  return byMat;
 }
 
 /**
@@ -642,6 +842,15 @@ export function compareBalanceChange(
     eqDeltaByMat.set(m.id, nowEq - wasEq);
   }
 
+  const scarcityByMat = simulateMarketScarcityPrices(
+    baseline,
+    proposed,
+    modifiedGameData,
+    market,
+    sinkConfig,
+    draft
+  );
+
   const modMatById = new Map(modifiedGameData.materials.map((x) => [x.id, x]));
   const rows = [];
   const rowsById = new Map();
@@ -652,6 +861,7 @@ export function compareBalanceChange(
     const propUe = proposed.unitEconomicsByMat.get(m.id);
     const baseDem = baseline.demandByMat.get(m.id) || null;
     const propDem = proposed.demandByMat.get(m.id);
+    const sc = scarcityByMat.get(m.id);
 
     const baseOpex = baseline.embodiedOpexByMat.get(m.id) ?? null;
     const propOpex = proposed.embodiedOpexByMat.get(m.id) ?? 0;
@@ -687,6 +897,12 @@ export function compareBalanceChange(
 
     const stickyNetDelta = baseUe ? propUe.netCentsPerHour - baseUe.netCentsPerHour : propUe.netCentsPerHour;
     const rippleNetDelta = baseUe ? rippleNetCentsPerHour - baseUe.netCentsPerHour : rippleNetCentsPerHour;
+    const scarcityNetDelta = baseUe
+      ? sc.scarcityNetCentsPerHour - baseUe.netCentsPerHour
+      : sc.scarcityNetCentsPerHour;
+    const simPriceDelta = sc.simMarketPriceCents - propUe.unitPriceCents;
+    const simPriceDeltaPct = propUe.unitPriceCents > 0 ? simPriceDelta / propUe.unitPriceCents : 0;
+
     const eqPriceDelta = baseEq !== null ? propEq - baseEq : 0;
     const eqPriceDeltaPct = baseEq && baseEq > 0 ? eqPriceDelta / baseEq : 0;
     const demandUnitsDelta = baseDem ? propDem.totalUnitsPerHour - baseDem.totalUnitsPerHour : propDem.totalUnitsPerHour;
@@ -722,11 +938,25 @@ export function compareBalanceChange(
         rippleNetCentsPerHour,
         rippleVsTarget,
         upstreamCostRippleHr,
+        simMarketPriceCents: sc.simMarketPriceCents,
+        minPriceCents: sc.minPriceCents,
+        maxPriceCents: sc.maxPriceCents,
+        pressureRatio: sc.pressureRatio,
+        installedSupplyHr: sc.installedSupplyHr,
+        day1DemandHr: sc.day1DemandHr,
+        scarcityNetCentsPerHour: sc.scarcityNetCentsPerHour,
+        scarcityVsTarget: sc.scarcityVsTarget,
+        cappedAtHubAsk: sc.cappedAtHubAsk,
+        flooredAtHubBid: sc.flooredAtHubBid,
+        cappedAt4xRef: sc.cappedAt4xRef,
         demand: propDem,
       },
       deltas: {
         stickyNetCentsPerHour: stickyNetDelta,
         rippleNetCentsPerHour: rippleNetDelta,
+        scarcityNetCentsPerHour: scarcityNetDelta,
+        simMarketPriceCents: simPriceDelta,
+        simMarketPricePct: simPriceDeltaPct,
         eqPriceCents: eqPriceDelta,
         eqPricePct: eqPriceDeltaPct,
         demandUnitsPerHour: demandUnitsDelta,
@@ -737,7 +967,25 @@ export function compareBalanceChange(
     rows.push(row);
     rowsById.set(m.id, row);
 
-    // Generate automated balance & production chain lints
+    // Generate automated balance, scarcity & production chain lints
+    if (sc.cappedAtHubAsk) {
+      lints.push({
+        severity: 'info',
+        kind: 'hub_cap_hit',
+        materialId: m.id,
+        title: `${m.name} hits Tier 1 Hub Ask Cap (₡${(sc.maxPriceCents / 100).toFixed(2)})`,
+        detail: `Demand surged ${(sc.pressureRatio * 100 - 100).toFixed(0)}% above installed mines; excess demand spills into NPC Hub reserve.`,
+      });
+    } else if (sc.cappedAt4xRef) {
+      lints.push({
+        severity: 'error',
+        kind: 'ceiling_4x_hit',
+        materialId: m.id,
+        title: `${m.name} hits 4× Max Listing Cap (₡${(sc.maxPriceCents / 100).toFixed(2)})`,
+        detail: `Severe T${m.tier} bottleneck (${sc.pressureRatio.toFixed(2)}× installed capacity) with no NPC Hub buffer.`,
+      });
+    }
+
     if (propUe.hasRecipe) {
       if (propUe.netCentsPerHour < 0) {
         lints.push({
@@ -809,8 +1057,12 @@ export function compareBalanceChange(
       }
       const meanStickyNet = cellRows.reduce((a, r) => a + r.now.netCentsPerHour, 0) / cellRows.length;
       const meanRippleNet = cellRows.reduce((a, r) => a + r.now.rippleNetCentsPerHour, 0) / cellRows.length;
+      const meanScarcityNet =
+        cellRows.reduce((a, r) => a + r.now.scarcityNetCentsPerHour, 0) / cellRows.length;
       const meanVsTarget = cellRows.reduce((a, r) => a + r.now.vsTarget, 0) / cellRows.length;
       const meanRippleVs = cellRows.reduce((a, r) => a + r.now.rippleVsTarget, 0) / cellRows.length;
+      const meanScarcityVs =
+        cellRows.reduce((a, r) => a + r.now.scarcityVsTarget, 0) / cellRows.length;
       const wasRows = cellRows.filter((r) => r.was);
       const wasMeanNet =
         wasRows.length > 0 ? wasRows.reduce((a, r) => a + r.was.netCentsPerHour, 0) / wasRows.length : undefined;
@@ -822,33 +1074,39 @@ export function compareBalanceChange(
         count: cellRows.length,
         meanStickyNetCents: meanStickyNet,
         meanRippleNetCents: meanRippleNet,
+        meanScarcityNetCents: meanScarcityNet,
         meanVsTarget,
         meanRippleVsTarget: meanRippleVs,
+        meanScarcityVsTarget: meanScarcityVs,
         wasMeanNetCents: wasMeanNet,
         totalTurnoverCentsHr: totalTurnoverHr,
       };
     }
   }
 
-  // Affected rows ("Blast Radius") sorted by combined impact magnitude
+  // Affected rows ("Blast Radius") sorted by combined impact magnitude (including source price shifts & crowding out!)
   const affectedRows = rows
     .filter(
       (r) =>
         r.isEdited ||
+        Math.abs(r.deltas.scarcityNetCentsPerHour) >= 50 ||
         Math.abs(r.deltas.stickyNetCentsPerHour) >= 50 ||
         Math.abs(r.deltas.rippleNetCentsPerHour) >= 50 ||
+        Math.abs(r.deltas.simMarketPricePct) >= 0.005 ||
         Math.abs(r.deltas.eqPricePct) >= 0.005 ||
         Math.abs(r.deltas.demandLevels) >= 0.05
     )
     .sort((a, b) => {
       if (a.isEdited !== b.isEdited) return a.isEdited ? -1 : 1;
       const scoreA =
+        Math.abs(a.deltas.scarcityNetCentsPerHour) +
         Math.abs(a.deltas.rippleNetCentsPerHour) +
-        Math.abs(a.deltas.stickyNetCentsPerHour) +
+        Math.abs(a.deltas.simMarketPricePct) * 25000 +
         Math.abs(a.deltas.demandLevels) * 5000;
       const scoreB =
+        Math.abs(b.deltas.scarcityNetCentsPerHour) +
         Math.abs(b.deltas.rippleNetCentsPerHour) +
-        Math.abs(b.deltas.stickyNetCentsPerHour) +
+        Math.abs(b.deltas.simMarketPricePct) * 25000 +
         Math.abs(b.deltas.demandLevels) * 5000;
       return scoreB - scoreA;
     });

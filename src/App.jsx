@@ -28,7 +28,7 @@ export function App() {
 
   const [mainView, setMainView] = useState('graph'); // 'graph' | 'demand' | 'matrix'
   const [priceBasis, setPriceBasis] = useState('average'); // 'average' | 'ask' | 'reference' | 'max'
-  const [costMode, setCostMode] = useState('ripple'); // 'ripple' | 'sticky'
+  const [costMode, setCostMode] = useState('scarcity'); // 'scarcity' | 'ripple' | 'sticky'
   const [selectedId, setSelectedId] = useState('steel');
 
   const [draft, setDraft] = useState({ materials: [], recipes: {} });
@@ -195,17 +195,24 @@ export function App() {
           ))}
         </div>
 
-        {/* Cost Propagation Mode */}
+        {/* Cost & Market Price Propagation Mode */}
         <div
           className="seg-group"
-          title="Sticky Market keeps upstream input prices fixed; Cost-Ripple propagates multi-hop upstream cost changes into downstream margins"
+          title="Scarcity reprices source materials from demand surges (with T1 Hub & 4x caps) + cross-chain crowding out; Eq. Ripple assumes infinite elastic supply + 100% cost pass-through; Sticky freezes all prices"
         >
+          <button
+            type="button"
+            className={`seg-btn ${costMode === 'scarcity' ? 'active' : ''}`}
+            onClick={() => setCostMode('scarcity')}
+          >
+            Market Scarcity $/h
+          </button>
           <button
             type="button"
             className={`seg-btn ${costMode === 'ripple' ? 'active' : ''}`}
             onClick={() => setCostMode('ripple')}
           >
-            Cost-Ripple $/h
+            Long-Run Eq. $/h
           </button>
           <button
             type="button"

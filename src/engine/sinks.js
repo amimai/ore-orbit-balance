@@ -103,6 +103,17 @@ export const DEFAULT_SINK_CONFIG = {
 
   // Optional per-material manual final demand pins: { [materialId]: unitsPerHour }
   customDemand: {},
+
+  // Market Scarcity & Demand -> Source Price Feedback configuration
+  scarcity: {
+    // 'maintain_final_sinks': solve Leontief (I - A_new)^-1 * d_final to maintain output levels
+    // 'fixed_building_levels': hold current building run levels fixed (Day-1 demand/supply shock)
+    outputMaintenanceMode: 'maintain_final_sinks',
+    // Inverse supply elasticity multiplier (0 = infinite elastic supply, 0.65 = medium-run scarcity, 1.2 = acute fixed capacity)
+    elasticityStrength: 0.65,
+    // Fraction [0..1] of upstream input/upkeep cost changes passed through into downstream market prices
+    costPassThrough: 0.55,
+  },
 };
 
 export const SINK_PRESETS = {

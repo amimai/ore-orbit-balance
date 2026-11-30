@@ -18,9 +18,10 @@ Designed as a zero-backend static web application that fetches live public game 
     2. **Endogenous Operational Upkeep Loops**: Habitat crew rations/water/consumables, power grid fuel/kits (`generator` / `fission_plant` / `fusion_reactor`), building maintenance kit wear (`maintain_hours`), and ship cargo hauling burn (`fuel` / `argon` / `fusion_fuel` + `repair_kit` / `heavy_repair_kit`).
     3. **Exogenous Final Sinks**: Base construction & HQs (`T1`–`T5` kits), shipbuilding & fleet patrols (`light_frame`, `heavy_frame`, hull plates/sections, engines, tanks, `autopilot`), research queues & company unlocks (`research_data`, `data_slate`, `data_matrix`, `data_vault`), colony amenities (`cantina`, `clinic`, `holo_theatre`), guild/galactic projects + active `jump_gate` coil burn, faction front deliveries, colony pets (`chicken_scratch`), and custom per-material demand pins.
 
-- **Dual Profitability & Multi-Hop Cost-Ripple Simulator**:
-  - **Sticky Market `$/h`**: Matches `/docs/balance` single-stage profitability at `24h Avg`, `Best Ask`, `Reference`, or `Max` prices.
-  - **Endogenous Cost-Ripple `$/h` & Fair Equilibrium Price**: Solves $(I - A^\top)p = v$ before and after recipe edits to measure how upstream stoichiometry, batch time, or upkeep changes propagate multi-hop into downstream margins and equilibrium unit costs.
+- **Triple Profitability & Demand-Scarcity Price Simulator**:
+  - **Market Scarcity `$/h` (Demand → Source Price Feedback)**: Reprices upstream source ores and intermediates from output-maintenance capacity pressure (`Maintain Final Output Levels` via Leontief $(I - A)^{-1}d_{\text{final}}$, or `Hold Current Building Levels Fixed` for Day-1 shock), enforcing **Tier 1 NPC Hub `[bid_cents, ask_cents]` corridors** and **Tier 2–5 `4× ref` listing caps**, while modeling **cross-chain crowding out** on sibling consumers.
+  - **Long-Run Eq. Ripple `$/h` & Fair Equilibrium Price**: Solves $(I - A^\top)p = v$ before and after recipe edits assuming long-run elastic supply to measure pure structural cost pass-through.
+  - **Sticky Market `$/h`**: Matches `/docs/balance` Day-0 single-stage profitability at `24h Avg`, `Best Ask`, `Reference`, or `Max` prices.
   - **Draft JSON Import / Export**: Exports and imports JSON drafts compatible with Ore & Orbit's `/docs/balance` draft schema (`{ materials, recipes }`).
 
 ## Quick Start

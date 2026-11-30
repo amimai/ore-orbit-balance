@@ -11,7 +11,7 @@ import {
 
 export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId }) {
   const [pickedCell, setPickedCell] = useState(null); // { industry: string | null, tier: number } | null
-  const [sortBy, setSortBy] = useState('net'); // 'net' | 'vs_target' | 'delta_net' | 'eq_delta'
+  const [sortBy, setSortBy] = useState('net'); // 'net' | 'vs_target' | 'delta_net' | 'mkt_delta' | 'eq_delta'
   const [search, setSearch] = useState('');
 
   const industries = Object.keys(INDUSTRY_META);
@@ -24,6 +24,27 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
       setPickedCell({ industry, tier });
     }
   };
+
+  const getActiveNet = (r) =>
+    costMode === 'scarcity'
+      ? r.now.scarcityNetCentsPerHour
+      : costMode === 'ripple'
+        ? r.now.rippleNetCentsPerHour
+        : r.now.netCentsPerHour;
+
+  const getActiveVs = (r) =>
+    costMode === 'scarcity'
+      ? r.now.scarcityVsTarget
+      : costMode === 'ripple'
+        ? r.now.rippleVsTarget
+        : r.now.vsTarget;
+
+  const getActiveDeltaNet = (r) =>
+    costMode === 'scarcity'
+      ? r.deltas.scarcityNetCentsPerHour
+      : costMode === 'ripple'
+        ? r.deltas.rippleNetCentsPerHour
+        : r.deltas.stickyNetCentsPerHour;
 
   const tableRows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -38,26 +59,26 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
         return true;
       })
       .sort((a, b) => {
-        const netA = costMode === 'ripple' ? a.now.rippleNetCentsPerHour : a.now.netCentsPerHour;
-        const netB = costMode === 'ripple' ? b.now.rippleNetCentsPerHour : b.now.netCentsPerHour;
-        if (sortBy === 'vs_target') {
-          const vsA = costMode === 'ripple' ? a.now.rippleVsTarget : a.now.vsTarget;
-          const vsB = costMode === 'ripple' ? b.now.rippleVsTarget : b.now.vsTarget;
-          return vsB - vsA;
-        }
+        if (sortBy === 'vs_target') return getActiveVs(b) - getActiveVs(a);
         if (sortBy === 'delta_net') {
-          const dA =
-            costMode === 'ripple' ? a.deltas.rippleNetCentsPerHour : a.deltas.stickyNetCentsPerHour;
-          const dB =
-            costMode === 'ripple' ? b.deltas.rippleNetCentsPerHour : b.deltas.stickyNetCentsPerHour;
-          return Math.abs(dB) - Math.abs(dA);
+          return Math.abs(getActiveDeltaNet(b)) - Math.abs(getActiveDeltaNet(a));
+        }
+        if (sortBy === 'mkt_delta') {
+          return Math.abs(b.deltas.simMarketPricePct) - Math.abs(a.deltas.simMarketPricePct);
         }
         if (sortBy === 'eq_delta') {
           return Math.abs(b.deltas.eqPricePct) - Math.abs(a.deltas.eqPricePct);
         }
-        return netB - netA;
+        return getActiveNet(b) - getActiveNet(a);
       });
   }, [comparison.rows, pickedCell, search, sortBy, costMode]);
+
+  const modeLabel =
+    costMode === 'scarcity'
+      ? 'Market Scarcity'
+      : costMode === 'ripple'
+        ? 'Long-Run Eq. Ripple'
+        : 'Sticky Market';
 
   return (
     <div className="data-view-scroll" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -66,7 +87,7 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
           <div>
             <h3 className="section-title" style={{ margin: 0 }}>
-              Mean {costMode === 'ripple' ? 'Cost-Ripple' : 'Sticky Market'} Net $/h by Industry &amp; Tier
+              Mean {modeLabel} Net $/h by Industry &amp; Tier
             </h3>
             <div style={{ fontSize: 11, color: 'var(--ink-400)', marginTop: 2 }}>
               Green &gt; +15% over payback target · Red &lt; −15% under target · Neutral within ±15%. Click any cell to filter below.
@@ -144,9 +165,17 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
                       }
 
                       const net =
-                        costMode === 'ripple' ? cell.meanRippleNetCents : cell.meanStickyNetCents;
+                        costMode === 'scarcity'
+                          ? cell.meanScarcityNetCents
+                          : costMode === 'ripple'
+                            ? cell.meanRippleNetCents
+                            : cell.meanStickyNetCents;
                       const vs =
-                        costMode === 'ripple' ? cell.meanRippleVsTarget : cell.meanVsTarget;
+                        costMode === 'scarcity'
+                          ? cell.meanScarcityVsTarget
+                          : costMode === 'ripple'
+                            ? cell.meanRippleVsTarget
+                            : cell.meanVsTarget;
                       const delta =
                         cell.wasMeanNetCents !== undefined ? net - cell.wasMeanNetCents : 0;
 
@@ -234,10 +263,11 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
-            <option value="net">Sort: Net $/h</option>
+            <option value="net">Sort: Active Net $/h</option>
             <option value="vs_target">Sort: % vs Target</option>
             <option value="delta_net">Sort: Largest |Δ $/h|</option>
-            <option value="eq_delta">Sort: Largest |Δ Equilibrium Cost %|</option>
+            <option value="mkt_delta">Sort: Largest |Δ Sim. Market Price %|</option>
+            <option value="eq_delta">Sort: Largest |Δ Long-Run Eq. Cost %|</option>
           </select>
         </div>
 
@@ -259,25 +289,24 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
         </div>
       </div>
 
-      {/* Detailed Material Profitability & Cost-Ripple Table */}
+      {/* Detailed Material Profitability, Source-Price Scarcity & Cost-Ripple Table */}
       <div className="panel-card" style={{ padding: 0, overflow: 'hidden' }}>
         <table className="data-table">
           <thead>
             <tr>
               <th>Material</th>
-              <th style={{ textAlign: 'right' }}>Market Price</th>
-              <th style={{ textAlign: 'right' }}>Fair Eq. Cost</th>
+              <th style={{ textAlign: 'right' }}>Sim. Market Price</th>
               <th style={{ textAlign: 'right' }}>Sticky $/h</th>
-              <th style={{ textAlign: 'right' }}>Cost-Ripple $/h</th>
+              <th style={{ textAlign: 'right' }}>Scarcity $/h</th>
+              <th style={{ textAlign: 'right' }}>Eq. Ripple $/h</th>
               <th style={{ textAlign: 'right' }}>vs Target</th>
-              <th style={{ width: '28%' }}>Hourly Sale Breakdown</th>
+              <th style={{ width: '25%' }}>Hourly Sale Breakdown</th>
             </tr>
           </thead>
           <tbody>
             {tableRows.map((r) => {
-              const activeNet =
-                costMode === 'ripple' ? r.now.rippleNetCentsPerHour : r.now.netCentsPerHour;
-              const activeVs = costMode === 'ripple' ? r.now.rippleVsTarget : r.now.vsTarget;
+              const activeNet = getActiveNet(r);
+              const activeVs = getActiveVs(r);
               const parts = r.now.partsCentsPerHour;
               const sumCosts = COST_PARTS_META.reduce((a, p) => a + (parts[p.id] || 0), 0);
               const denom = Math.max(1, r.now.salesCentsPerHour, sumCosts);
@@ -305,29 +334,31 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
                       <span style={{ fontWeight: 600 }}>{r.name}</span>
                       <span style={{ fontSize: 10, color: 'var(--ink-400)' }}>({r.now.buildingId})</span>
                       {r.isEdited && <span className="pill pill-ember">EDIT</span>}
+                      {r.now.cappedAtHubAsk && <span className="pill pill-cyan">HUB CAP</span>}
+                      {r.now.cappedAt4xRef && <span className="pill pill-bad">4× CAP</span>}
                     </div>
                   </td>
 
                   <td className="stat-num" style={{ textAlign: 'right' }}>
-                    {formatMoneyCents(r.now.unitPriceCents, { decimals: 2 })}
-                  </td>
-
-                  <td className="stat-num" style={{ textAlign: 'right' }}>
-                    <div>{formatMoneyCents(r.now.equilibriumPriceCents, { decimals: 2 })}</div>
-                    {Math.abs(r.deltas.eqPricePct) >= 0.002 && (
+                    <div>{formatMoneyCents(r.now.simMarketPriceCents, { decimals: 2 })}</div>
+                    {Math.abs(r.deltas.simMarketPricePct) >= 0.002 ? (
                       <div
                         style={{
                           fontSize: 10,
-                          color: r.deltas.eqPricePct > 0 ? 'var(--bad)' : 'var(--good)',
+                          fontWeight: 600,
+                          color: r.deltas.simMarketPricePct > 0 ? '#fbbf24' : '#38bdf8',
                         }}
                       >
-                        {formatPct(r.deltas.eqPricePct)}
+                        {formatPct(r.deltas.simMarketPricePct)} (was{' '}
+                        {formatMoneyCents(r.now.unitPriceCents, { decimals: 2 })})
                       </div>
+                    ) : (
+                      <div style={{ fontSize: 10, color: 'var(--ink-400)' }}>unchanged</div>
                     )}
                   </td>
 
                   <td className="stat-num" style={{ textAlign: 'right' }}>
-                    <div style={{ color: r.now.netCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-100)' }}>
+                    <div style={{ color: r.now.netCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-200)' }}>
                       {formatMoneyCents(Math.round(r.now.netCentsPerHour / 100) * 100)}
                     </div>
                     {Math.abs(r.deltas.stickyNetCentsPerHour) >= 50 && (
@@ -343,7 +374,23 @@ export function ProfitMatrixView({ comparison, costMode, selectedId, onSelectId 
                   </td>
 
                   <td className="stat-num" style={{ textAlign: 'right', fontWeight: 700 }}>
-                    <div style={{ color: r.now.rippleNetCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-100)' }}>
+                    <div style={{ color: r.now.scarcityNetCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-100)' }}>
+                      {formatMoneyCents(Math.round(r.now.scarcityNetCentsPerHour / 100) * 100)}
+                    </div>
+                    {Math.abs(r.deltas.scarcityNetCentsPerHour) >= 50 && (
+                      <div
+                        style={{
+                          fontSize: 10,
+                          color: r.deltas.scarcityNetCentsPerHour > 0 ? 'var(--good)' : 'var(--bad)',
+                        }}
+                      >
+                        {formatSignedMoneyCents(Math.round(r.deltas.scarcityNetCentsPerHour / 100) * 100)}
+                      </div>
+                    )}
+                  </td>
+
+                  <td className="stat-num" style={{ textAlign: 'right' }}>
+                    <div style={{ color: r.now.rippleNetCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-200)' }}>
                       {formatMoneyCents(Math.round(r.now.rippleNetCentsPerHour / 100) * 100)}
                     </div>
                     {Math.abs(r.deltas.rippleNetCentsPerHour) >= 50 && (

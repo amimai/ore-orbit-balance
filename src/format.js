@@ -198,5 +198,29 @@ export function buildPresetWhatIfScenarios(gameData) {
     });
   }
 
+  const basicKit = byOutput.get('basic_kit');
+  if (basicKit) {
+    scenarios.push({
+      id: 'copper_crowding_out',
+      label: 'Source Scarcity: Add Copper Wire to Basic Kit',
+      description: 'Adds copper_wire×4 to basic_kit, spiking copper_ore & copper_wire prices while crowding out circuit_board.',
+      buildDraft: () => ({
+        materials: [],
+        recipes: {
+          [basicKit.id]: {
+            id: basicKit.id,
+            building: basicKit.building,
+            minutes: basicKit.minutes,
+            qty: basicKit.qty,
+            inputs: {
+              ...basicKit.inputs,
+              copper_wire: 4,
+            },
+          },
+        },
+      }),
+    });
+  }
+
   return scenarios;
 }

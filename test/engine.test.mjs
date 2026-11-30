@@ -181,4 +181,123 @@ describe('What-If Recipe Balance & Cost Ripple Simulation', () => {
     const reimported = importOreOrbitDraft(exported);
     assert.deepEqual(reimported.recipes[steelRecipe.id].inputs, increasedInputs);
   });
+
+  it('reprices upstream source materials on demand surges, enforces T1 Hub caps, and models cross-chain crowding out', () => {
+    // 0. Baseline with empty draft has zero simulated market price drift
+    const noChange = compareBalanceChange(gameData, market, { materials: [], recipes: {} }, { priceBasis: 'average' });
+    for (const r of noChange.rows) {
+      assert.ok(Math.abs(r.deltas.simMarketPriceCents) < 1e-4, `Expected 0 price drift at baseline for ${r.id}`);
+    }
+
+    // 1. Add heavy copper_wire demand onto basic_kit (heavily consumed across economy)
+    const basicKitRecipe = gameData.recipes.find((r) => r.output === 'basic_kit');
+    const copperDraft = {
+      materials: [],
+      recipes: {
+        [basicKitRecipe.id]: {
+          id: basicKitRecipe.id,
+          building: basicKitRecipe.building,
+          minutes: basicKitRecipe.minutes,
+          qty: basicKitRecipe.qty,
+          inputs: {
+            ...basicKitRecipe.inputs,
+            copper_wire: 6,
+          },
+        },
+      },
+    };
+
+    const cmpCopper = compareBalanceChange(gameData, market, copperDraft, { priceBasis: 'reference' });
+    const copperOre = cmpCopper.rowsById.get('copper_ore');
+    const copperWire = cmpCopper.rowsById.get('copper_wire');
+    const circuitBoard = cmpCopper.rowsById.get('circuit_board');
+
+    // Maintaining output levels spikes copper_ore & copper_wire demand & market prices
+    assert.ok(copperOre.now.pressureRatio > 1.2, 'Copper ore demand/capacity pressure must rise');
+    assert.ok(copperOre.deltas.simMarketPricePct > 0.05, 'T2 source material copper_ore market price must rise');
+    assert.ok(copperOre.deltas.scarcityNetCentsPerHour > 0, 'Copper ore mine scarcity $/h rises to incentivize supply');
+    assert.ok(copperWire.deltas.simMarketPricePct > 0.05, 'Intermediate copper_wire market price must rise');
+
+    // Untouched sibling consumer (circuit_board) suffers cross-chain crowding out!
+    assert.equal(circuitBoard.isEdited, false);
+    assert.ok(
+      circuitBoard.deltas.scarcityNetCentsPerHour < -50,
+      `Sibling consumer circuit_board should lose margin from pricier copper_wire (got ${circuitBoard.deltas.scarcityNetCentsPerHour})`
+    );
+
+    // 2. Massive Tier 1 iron_ore surge (from terminal light_frame sink) is bounded by the NPC Hub ask_cents ceiling
+    const lightFrameRecipe = gameData.recipes.find((r) => r.output === 'light_frame');
+    const extremeIronDraft = {
+      materials: [],
+      recipes: {
+        [lightFrameRecipe.id]: {
+          id: lightFrameRecipe.id,
+          building: lightFrameRecipe.building,
+          minutes: lightFrameRecipe.minutes,
+          qty: lightFrameRecipe.qty,
+          inputs: {
+            ...lightFrameRecipe.inputs,
+            iron_ore: 25000,
+          },
+        },
+      },
+    };
+    const cmpIron = compareBalanceChange(gameData, market, extremeIronDraft, { priceBasis: 'average' });
+    const ironOre = cmpIron.rowsById.get('iron_ore');
+    assert.equal(ironOre.now.cappedAtHubAsk, true, 'Extreme T1 iron_ore surge must hit Hub ask ceiling');
+    assert.ok(
+      ironOre.now.simMarketPriceCents <= ironOre.now.maxPriceCents + 1e-4,
+      'Tier 1 simulated price must never exceed Hub ask_cents'
+    );
+
+    // 2b. Unproductive feedback loop stays strictly non-negative via truncated Neumann fallback
+    const steelRecipe = gameData.recipes.find((r) => r.output === 'steel');
+    const brokenLoopCmp = compareBalanceChange(
+      gameData,
+      market,
+      {
+        materials: [],
+        recipes: {
+          [steelRecipe.id]: {
+            ...steelRecipe,
+            qty: 1,
+            inputs: { ...steelRecipe.inputs, iron_ore: 80 },
+          },
+        },
+      },
+      { priceBasis: 'average' }
+    );
+    assert.equal(brokenLoopCmp.proposed.solverHealth.demandOk, false);
+    assert.ok(brokenLoopCmp.rowsById.get('iron_ore').now.demand.totalUnitsPerHour > 0);
+    assert.ok(brokenLoopCmp.rowsById.get('iron_ore').now.equilibriumPriceCents > 0);
+
+    // 3. Fixed building levels mode (Day-1 shock) catches output-rate cuts immediately
+    const scRecipe = gameData.recipes.find((r) => r.output === 'superconductor');
+    const scNerfDraft = {
+      materials: [],
+      recipes: {
+        [scRecipe.id]: {
+          id: scRecipe.id,
+          building: scRecipe.building,
+          minutes: scRecipe.minutes,
+          qty: 1, // halved from 2 -> 1
+          inputs: { ...scRecipe.inputs },
+        },
+      },
+    };
+    const cmpDay1 = compareBalanceChange(gameData, market, scNerfDraft, {
+      priceBasis: 'reference',
+      sinkConfig: {
+        ...DEFAULT_SINK_CONFIG,
+        scarcity: {
+          outputMaintenanceMode: 'fixed_building_levels',
+          elasticityStrength: 0.8,
+          costPassThrough: 0.55,
+        },
+      },
+    });
+    const scRow = cmpDay1.rowsById.get('superconductor');
+    assert.ok(scRow.now.pressureRatio > 1.8, 'Halving qty at fixed building levels creates ~2x Day-1 shortage');
+    assert.ok(scRow.deltas.simMarketPricePct > 0.2, 'Day-1 shortage drives superconductor price up');
+  });
 });

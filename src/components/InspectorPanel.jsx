@@ -88,7 +88,7 @@ export function InspectorPanel({
               </div>
             )}
 
-            {/* Unit Price vs Fair Equilibrium Price */}
+            {/* Base Market Price vs Scarcity Market Price vs Fair Eq Cost */}
             <div
               style={{
                 display: 'grid',
@@ -101,20 +101,49 @@ export function InspectorPanel({
               }}
             >
               <div>
-                <div style={{ fontSize: 10, color: 'var(--ink-400)' }}>Active Unit Price</div>
+                <div style={{ fontSize: 10, color: 'var(--ink-400)' }}>Sim. Market Price</div>
                 <div className="stat-num" style={{ fontSize: 13, fontWeight: 700 }}>
-                  {formatMoneyCents(selectedRow.now.unitPriceCents, { decimals: 2 })}
+                  {formatMoneyCents(selectedRow.now.simMarketPriceCents, { decimals: 2 })}
                 </div>
-                <div style={{ fontSize: 10, color: 'var(--ink-400)' }}>
-                  Mass: {selectedRow.massKg} kg
-                </div>
+                {Math.abs(selectedRow.deltas.simMarketPricePct) >= 0.002 ? (
+                  <div
+                    className="stat-num"
+                    style={{
+                      fontSize: 10,
+                      fontWeight: 600,
+                      color: selectedRow.deltas.simMarketPricePct > 0 ? '#fbbf24' : '#38bdf8',
+                    }}
+                  >
+                    {formatPct(selectedRow.deltas.simMarketPricePct)} (was{' '}
+                    {formatMoneyCents(selectedRow.now.unitPriceCents, { decimals: 2 })})
+                  </div>
+                ) : (
+                  <div style={{ fontSize: 10, color: 'var(--ink-400)' }}>
+                    Bounds: {formatMoneyCents(selectedRow.now.minPriceCents, { decimals: 2 })}–
+                    {formatMoneyCents(selectedRow.now.maxPriceCents, { decimals: 2 })}
+                  </div>
+                )}
+                {selectedRow.now.cappedAtHubAsk && (
+                  <span className="pill pill-cyan" style={{ marginTop: 2 }}>
+                    Capped at T1 Hub Ask
+                  </span>
+                )}
+                {selectedRow.now.cappedAt4xRef && (
+                  <span className="pill pill-bad" style={{ marginTop: 2 }}>
+                    Capped at 4× Max
+                  </span>
+                )}
               </div>
+
               <div>
                 <div style={{ fontSize: 10, color: 'var(--ink-400)' }}>
-                  Fair Equilibrium Cost
+                  Long-Run Eq. Cost
                 </div>
                 <div className="stat-num" style={{ fontSize: 13, fontWeight: 700 }}>
                   {formatMoneyCents(selectedRow.now.equilibriumPriceCents, { decimals: 2 })}
+                </div>
+                <div className="stat-num" style={{ fontSize: 10, color: 'var(--ink-400)' }}>
+                  Cap. Pressure: {selectedRow.now.pressureRatio.toFixed(2)}× · {selectedRow.massKg} kg
                 </div>
                 {Math.abs(selectedRow.deltas.eqPricePct) >= 0.002 && (
                   <div
@@ -125,7 +154,7 @@ export function InspectorPanel({
                       color: selectedRow.deltas.eqPricePct > 0 ? 'var(--bad)' : 'var(--good)',
                     }}
                   >
-                    {formatPct(selectedRow.deltas.eqPricePct)} vs baseline
+                    Eq {formatPct(selectedRow.deltas.eqPricePct)}
                   </div>
                 )}
               </div>
@@ -172,27 +201,52 @@ export function InspectorPanel({
                     marginTop: 2,
                     display: 'flex',
                     justifyContent: 'space-between',
-                    fontWeight: 700,
+                    fontWeight: 600,
                   }}
                 >
-                  <span>Sticky Market Net $/h</span>
+                  <span>Sticky (Day-0) $/h</span>
                   <span
                     className="stat-num"
                     style={{
-                      color: selectedRow.now.netCentsPerHour < 0 ? 'var(--bad)' : 'var(--good)',
+                      color: selectedRow.now.netCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-200)',
                     }}
                   >
-                    {formatMoneyCents(selectedRow.now.netCentsPerHour)}/h (
-                    {formatPct(selectedRow.now.vsTarget)} vs target)
+                    {formatMoneyCents(selectedRow.now.netCentsPerHour)}/h
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700 }}>
+                  <span>Market Scarcity $/h</span>
+                  <span
+                    className="stat-num"
+                    style={{
+                      color:
+                        selectedRow.now.scarcityNetCentsPerHour < 0 ? 'var(--bad)' : 'var(--good)',
+                    }}
+                  >
+                    {formatMoneyCents(selectedRow.now.scarcityNetCentsPerHour)}/h
+                    {Math.abs(selectedRow.deltas.scarcityNetCentsPerHour) >= 50 && (
+                      <span
+                        style={{
+                          marginLeft: 4,
+                          color:
+                            selectedRow.deltas.scarcityNetCentsPerHour > 0
+                              ? 'var(--good)'
+                              : 'var(--bad)',
+                        }}
+                      >
+                        ({formatSignedMoneyCents(selectedRow.deltas.scarcityNetCentsPerHour)})
+                      </span>
+                    )}
                   </span>
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600 }}>
-                  <span>Cost-Ripple Net $/h</span>
+                  <span>Long-Run Eq. $/h</span>
                   <span
                     className="stat-num"
                     style={{
-                      color: selectedRow.now.rippleNetCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-100)',
+                      color: selectedRow.now.rippleNetCentsPerHour < 0 ? 'var(--bad)' : 'var(--ink-200)',
                     }}
                   >
                     {formatMoneyCents(selectedRow.now.rippleNetCentsPerHour)}/h
@@ -381,9 +435,11 @@ export function InspectorPanel({
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 280, overflowY: 'auto' }}>
               {comparison.affectedRows.slice(0, 35).map((r) => {
                 const netDelta =
-                  costMode === 'ripple'
-                    ? r.deltas.rippleNetCentsPerHour
-                    : r.deltas.stickyNetCentsPerHour;
+                  costMode === 'scarcity'
+                    ? r.deltas.scarcityNetCentsPerHour
+                    : costMode === 'ripple'
+                      ? r.deltas.rippleNetCentsPerHour
+                      : r.deltas.stickyNetCentsPerHour;
                 return (
                   <button
                     key={r.id}
@@ -413,7 +469,7 @@ export function InspectorPanel({
                         ) : null}
                       </div>
                       <div className="stat-num" style={{ fontSize: 10, color: 'var(--ink-400)' }}>
-                        Eq Cost {formatPct(r.deltas.eqPricePct)} · Lvls{' '}
+                        Mkt {formatPct(r.deltas.simMarketPricePct)} · Lvls{' '}
                         {formatSignedRate(r.deltas.demandLevels, 'L')}
                       </div>
                     </div>

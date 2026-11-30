@@ -94,8 +94,36 @@ export function solveLinearSystem(AFlat, bVec, n) {
 }
 
 /**
+ * Positive truncated Neumann series fallback: x = sum_{k=0}^{steps} M^k * b
+ * Used when (I - M) violates Hawkins-Simon (spectral radius >= 1) so UI metrics stay positive & finite.
+ */
+export function truncatedNeumann(MFlat, bVec, n, { transpose = false, steps = 14 } = {}) {
+  const acc = Float64Array.from(bVec);
+  let term = Float64Array.from(bVec);
+  const next = new Float64Array(n);
+
+  for (let s = 0; s < steps; s++) {
+    next.fill(0);
+    for (let i = 0; i < n; i++) {
+      let sum = 0;
+      for (let j = 0; j < n; j++) {
+        const val = transpose ? MFlat[j * n + i] : MFlat[i * n + j];
+        if (val > 0) sum += val * term[j];
+      }
+      next[i] = Math.min(1e9, sum);
+    }
+    for (let i = 0; i < n; i++) {
+      acc[i] = Math.min(1e9, acc[i] + next[i]);
+    }
+    term.set(next);
+  }
+  return acc;
+}
+
+/**
  * Solve (I - M) * x = b where M_ij >= 0 is an input-output matrix.
- * Also checks Hawkins-Simon productivity condition (all x_i >= -1e-7 when b >= 0).
+ * Also checks Hawkins-Simon productivity condition (all x_i >= -1e-5 when b >= 0).
+ * Falls back to positive truncatedNeumann series when unproductive so prices/demands never turn negative.
  */
 export function solveLeontief(MFlat, bVec, n, { transpose = false } = {}) {
   const sys = new Float64Array(n * n);
@@ -106,7 +134,14 @@ export function solveLeontief(MFlat, bVec, n, { transpose = false } = {}) {
     }
   }
   const res = solveLinearSystem(sys, bVec, n);
-  if (!res.ok) return { ...res, productive: false };
+  if (!res.ok) {
+    return {
+      ok: false,
+      productive: false,
+      x: truncatedNeumann(MFlat, bVec, n, { transpose }),
+      reason: res.reason,
+    };
+  }
 
   let productive = true;
   for (let i = 0; i < n; i++) {
@@ -117,10 +152,18 @@ export function solveLeontief(MFlat, bVec, n, { transpose = false } = {}) {
     if (res.x[i] < 0) res.x[i] = 0;
   }
 
+  if (!productive) {
+    return {
+      ok: true,
+      productive: false,
+      x: truncatedNeumann(MFlat, bVec, n, { transpose }),
+      reason: 'Feedback loop consumes more resources than it produces (unproductive economy)',
+    };
+  }
+
   return {
     ok: true,
-    productive,
+    productive: true,
     x: res.x,
-    reason: productive ? undefined : 'Feedback loop consumes more resources than it produces (unproductive economy)',
   };
 }

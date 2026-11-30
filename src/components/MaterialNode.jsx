@@ -49,14 +49,26 @@ export const MaterialNode = memo(function MaterialNode({ data }) {
   const ind = INDUSTRY_META[row.industry] || { label: row.industry, color: '#94a3b8' };
 
   const activeNet =
-    costMode === 'ripple' ? row.now.rippleNetCentsPerHour : row.now.netCentsPerHour;
-  const activeVs = costMode === 'ripple' ? row.now.rippleVsTarget : row.now.vsTarget;
+    costMode === 'scarcity'
+      ? row.now.scarcityNetCentsPerHour
+      : costMode === 'ripple'
+        ? row.now.rippleNetCentsPerHour
+        : row.now.netCentsPerHour;
+  const activeVs =
+    costMode === 'scarcity'
+      ? row.now.scarcityVsTarget
+      : costMode === 'ripple'
+        ? row.now.rippleVsTarget
+        : row.now.vsTarget;
   const activeNetDelta =
-    costMode === 'ripple'
-      ? row.deltas.rippleNetCentsPerHour
-      : row.deltas.stickyNetCentsPerHour;
+    costMode === 'scarcity'
+      ? row.deltas.scarcityNetCentsPerHour
+      : costMode === 'ripple'
+        ? row.deltas.rippleNetCentsPerHour
+        : row.deltas.stickyNetCentsPerHour;
 
   const hasNetDelta = Math.abs(activeNetDelta) >= 50;
+  const hasMktPriceDelta = Math.abs(row.deltas.simMarketPricePct) >= 0.005;
   const hasEqDelta = Math.abs(row.deltas.eqPricePct) >= 0.005;
   const hasDemandDelta = Math.abs(row.deltas.demandLevels) >= 0.05;
 
@@ -126,6 +138,8 @@ export const MaterialNode = memo(function MaterialNode({ data }) {
           {row.name}
         </span>
         {row.isEdited && <span className="pill pill-ember">EDIT</span>}
+        {row.now.cappedAtHubAsk && <span className="pill pill-cyan">HUB CAP</span>}
+        {row.now.cappedAt4xRef && <span className="pill pill-bad">4× CAP</span>}
         {!row.isEdited && row.hopDistance !== null && row.hopDistance > 0 && (
           <span className="pill pill-cyan">+{row.hopDistance}h</span>
         )}
@@ -164,7 +178,11 @@ export const MaterialNode = memo(function MaterialNode({ data }) {
       >
         <div>
           <div style={{ fontSize: 9, color: 'var(--ink-400)', textTransform: 'uppercase' }}>
-            {costMode === 'ripple' ? 'Ripple $/h' : 'Net $/h'}
+            {costMode === 'scarcity'
+              ? 'Scarcity $/h'
+              : costMode === 'ripple'
+                ? 'Eq. Ripple $/h'
+                : 'Sticky $/h'}
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
             <span
@@ -206,7 +224,19 @@ export const MaterialNode = memo(function MaterialNode({ data }) {
             {formatRate(row.now.demand.totalUnitsPerHour)} ·{' '}
             {row.now.demand.requiredLevels.toFixed(1)}L
           </div>
-          {hasDemandDelta ? (
+          {hasMktPriceDelta && costMode === 'scarcity' ? (
+            <div
+              className="stat-num"
+              style={{
+                fontSize: 10,
+                fontWeight: 600,
+                color: row.deltas.simMarketPricePct > 0 ? '#fbbf24' : '#38bdf8',
+              }}
+            >
+              Mkt {formatPct(row.deltas.simMarketPricePct)}
+              {hasDemandDelta ? ` · ${formatSignedRate(row.deltas.demandLevels, 'L')}` : ''}
+            </div>
+          ) : hasDemandDelta ? (
             <div
               className="stat-num"
               style={{

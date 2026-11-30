@@ -770,6 +770,76 @@ export function WhatIfWorkbench({
             </label>
           </div>
 
+          {/* Market Scarcity & Source-Material Price Elasticity */}
+          <div className="panel-card" style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+            <h3 className="section-title" style={{ marginBottom: 0 }}>
+              Source Price Elasticity &amp; Output Mode
+            </h3>
+
+            <label style={{ fontSize: 10, color: 'var(--ink-400)' }}>
+              Output-Maintenance Assumption
+              <select
+                className="select-field"
+                style={{ marginTop: 2 }}
+                value={sinkConfig.scarcity?.outputMaintenanceMode || 'maintain_final_sinks'}
+                onChange={(e) =>
+                  updateSinkGroup('scarcity', { outputMaintenanceMode: e.target.value })
+                }
+              >
+                <option value="maintain_final_sinks">
+                  Maintain Final Output Levels (Leontief)
+                </option>
+                <option value="fixed_building_levels">
+                  Hold Current Building Levels Fixed (Day-1 Shock)
+                </option>
+              </select>
+            </label>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+              <label
+                style={{ fontSize: 10, color: 'var(--ink-400)' }}
+                title="0 = infinite elastic supply (no scarcity price spikes); 0.65 = medium-run scarcity; 1.2 = acute fixed-mine bottleneck"
+              >
+                Scarcity Elasticity (0–1.5)
+                <input
+                  type="number"
+                  min="0"
+                  max="2"
+                  step="0.05"
+                  className="input-field stat-num"
+                  style={{ marginTop: 2 }}
+                  value={sinkConfig.scarcity?.elasticityStrength ?? 0.65}
+                  onChange={(e) =>
+                    updateSinkGroup('scarcity', {
+                      elasticityStrength: Math.max(0, Number(e.target.value) || 0),
+                    })
+                  }
+                />
+              </label>
+
+              <label
+                style={{ fontSize: 10, color: 'var(--ink-400)' }}
+                title="Fraction (0..1) of upstream input/upkeep price changes passed onto downstream buyers; the remainder squeezes sibling margins"
+              >
+                Cost Pass-Through (0–1)
+                <input
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  className="input-field stat-num"
+                  style={{ marginTop: 2 }}
+                  value={sinkConfig.scarcity?.costPassThrough ?? 0.55}
+                  onChange={(e) =>
+                    updateSinkGroup('scarcity', {
+                      costPassThrough: Math.min(1, Math.max(0, Number(e.target.value) || 0)),
+                    })
+                  }
+                />
+              </label>
+            </div>
+          </div>
+
           {/* Operational Environment & Hauling */}
           <div className="panel-card" style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
             <h3 className="section-title" style={{ marginBottom: 0 }}>

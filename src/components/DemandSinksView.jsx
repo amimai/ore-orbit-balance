@@ -5,6 +5,7 @@ import {
   DEMAND_PARTS_META,
   formatMoneyCents,
   formatSignedMoneyCents,
+  formatPct,
   formatRate,
   formatSignedRate,
 } from '../format.js';
@@ -49,6 +50,9 @@ export function DemandSinksView({ comparison, selectedId, onSelectId }) {
         if (sortBy === 'levels') return b.now.demand.requiredLevels - a.now.demand.requiredLevels;
         if (sortBy === 'delta_levels') {
           return Math.abs(b.deltas.demandLevels) - Math.abs(a.deltas.demandLevels);
+        }
+        if (sortBy === 'price_impact') {
+          return Math.abs(b.deltas.simMarketPricePct) - Math.abs(a.deltas.simMarketPricePct);
         }
         if (sortBy === 'units') return b.now.demand.totalUnitsPerHour - a.now.demand.totalUnitsPerHour;
         if (sortBy === 'sink_share') {
@@ -213,6 +217,7 @@ export function DemandSinksView({ comparison, selectedId, onSelectId }) {
             <option value="turnover">Sort: Market Value (₡/h)</option>
             <option value="levels">Sort: Building Levels Needed</option>
             <option value="delta_levels">Sort: Largest |Δ Levels|</option>
+            <option value="price_impact">Sort: Largest |Δ Source Price %|</option>
             <option value="units">Sort: Total Units/h</option>
             <option value="sink_share">Sort: Final Sink Share %</option>
           </select>
@@ -237,8 +242,8 @@ export function DemandSinksView({ comparison, selectedId, onSelectId }) {
               <th style={{ textAlign: 'right' }}>Total Demand/h</th>
               <th style={{ textAlign: 'right' }}>Building Lvls</th>
               <th style={{ textAlign: 'right' }}>Δ Lvls</th>
-              <th style={{ textAlign: 'right' }}>Turnover ₡/h</th>
-              <th style={{ width: '34%' }}>Consumption Channel Breakdown</th>
+              <th style={{ textAlign: 'right' }}>Sim. Price Impact</th>
+              <th style={{ width: '31%' }}>Consumption Channel Breakdown</th>
             </tr>
           </thead>
           <tbody>
@@ -306,7 +311,34 @@ export function DemandSinksView({ comparison, selectedId, onSelectId }) {
                   </td>
 
                   <td className="stat-num" style={{ textAlign: 'right' }}>
-                    {formatMoneyCents(d.turnoverCentsPerHour, { compact: true })}/h
+                    <div>
+                      {formatMoneyCents(r.now.simMarketPriceCents, { decimals: 2 })}
+                      {r.now.cappedAtHubAsk && (
+                        <span className="pill pill-cyan" style={{ marginLeft: 4 }}>
+                          HUB
+                        </span>
+                      )}
+                      {r.now.cappedAt4xRef && (
+                        <span className="pill pill-bad" style={{ marginLeft: 4 }}>
+                          4×
+                        </span>
+                      )}
+                    </div>
+                    {Math.abs(r.deltas.simMarketPricePct) >= 0.002 ? (
+                      <div
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 600,
+                          color: r.deltas.simMarketPricePct > 0 ? '#fbbf24' : '#38bdf8',
+                        }}
+                      >
+                        {formatPct(r.deltas.simMarketPricePct)} ({r.now.pressureRatio.toFixed(2)}× cap)
+                      </div>
+                    ) : (
+                      <div style={{ fontSize: 10, color: 'var(--ink-400)' }}>
+                        {formatMoneyCents(d.turnoverCentsPerHour, { compact: true })}/h
+                      </div>
+                    )}
                   </td>
 
                   <td>
