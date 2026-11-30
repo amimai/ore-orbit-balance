@@ -1,0 +1,6034 @@
+{
+  "registration": "open",
+  "launch_at": "2026-11-06T18:00:00Z",
+  "materials": [
+    {
+      "id": "iron_ore",
+      "name": "Iron ore",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 5.6,
+      "ask_price": 5.9,
+      "ref_cents": 560,
+      "ask_cents": 770
+    },
+    {
+      "id": "carbon_ore",
+      "name": "Carbon ore",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 5.5,
+      "ask_price": 5.8,
+      "ref_cents": 550,
+      "ask_cents": 580
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 2.4,
+      "ask_price": 2.5,
+      "ref_cents": 240,
+      "ask_cents": 250
+    },
+    {
+      "id": "brine",
+      "name": "Brine",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 4.5,
+      "ask_price": 4.7,
+      "ref_cents": 450,
+      "ask_cents": 470
+    },
+    {
+      "id": "silica_sand",
+      "name": "Silica sand",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 5.6,
+      "ask_price": 5.9,
+      "ref_cents": 560,
+      "ask_cents": 770
+    },
+    {
+      "id": "limestone",
+      "name": "Limestone",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 5.5,
+      "ask_price": 5.8,
+      "ref_cents": 550,
+      "ask_cents": 580
+    },
+    {
+      "id": "sulphide_ore",
+      "name": "Sulphide ore",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 5.6,
+      "ask_price": 5.9,
+      "ref_cents": 560,
+      "ask_cents": 590
+    },
+    {
+      "id": "hydrogen",
+      "name": "Hydrogen",
+      "industry": "extraction",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 9.3,
+      "ask_price": 9.8,
+      "ref_cents": 930,
+      "ask_cents": 980
+    },
+    {
+      "id": "copper_ore",
+      "name": "Copper ore",
+      "industry": "extraction",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 7.5,
+      "ref_cents": 750,
+      "ask_cents": null
+    },
+    {
+      "id": "aluminium_ore",
+      "name": "Aluminium ore",
+      "industry": "extraction",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 10.2,
+      "ref_cents": 1020,
+      "ask_cents": null
+    },
+    {
+      "id": "nitrogen",
+      "name": "Nitrogen",
+      "industry": "extraction",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 12.8,
+      "ref_cents": 1280,
+      "ask_cents": null
+    },
+    {
+      "id": "phosphate_rock",
+      "name": "Phosphate rock",
+      "industry": "extraction",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 7.5,
+      "ref_cents": 750,
+      "ask_cents": null
+    },
+    {
+      "id": "tin_ore",
+      "name": "Tin ore",
+      "industry": "extraction",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 7.5,
+      "ref_cents": 750,
+      "ask_cents": null
+    },
+    {
+      "id": "argon",
+      "name": "Argon",
+      "industry": "extraction",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 20.8,
+      "ref_cents": 2080,
+      "ask_cents": null
+    },
+    {
+      "id": "titanium_ore",
+      "name": "Titanium ore",
+      "industry": "extraction",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 22.6,
+      "ref_cents": 2260,
+      "ask_cents": null
+    },
+    {
+      "id": "nickel_ore",
+      "name": "Nickel ore",
+      "industry": "extraction",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 63,
+      "ref_cents": 6300,
+      "ask_cents": null
+    },
+    {
+      "id": "uranium_ore",
+      "name": "Uranium ore",
+      "industry": "extraction",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 63,
+      "ref_cents": 6300,
+      "ask_cents": null
+    },
+    {
+      "id": "rare_earth_ore",
+      "name": "Rare earth ore",
+      "industry": "extraction",
+      "tier": 4,
+      "mass_kg": 100,
+      "ref_price": 89,
+      "ref_cents": 8900,
+      "ask_cents": null
+    },
+    {
+      "id": "platinum_ore",
+      "name": "Platinum ore",
+      "industry": "extraction",
+      "tier": 4,
+      "mass_kg": 100,
+      "ref_price": 177,
+      "ref_cents": 17700,
+      "ask_cents": null
+    },
+    {
+      "id": "exotic_ore",
+      "name": "Exotic ore",
+      "industry": "extraction",
+      "tier": 5,
+      "mass_kg": 100,
+      "ref_price": 580,
+      "ref_cents": 58000,
+      "ask_cents": null
+    },
+    {
+      "id": "helium_3",
+      "name": "Helium-3",
+      "industry": "extraction",
+      "tier": 5,
+      "mass_kg": 10,
+      "ref_price": 560,
+      "ref_cents": 56000,
+      "ask_cents": null
+    },
+    {
+      "id": "iron_ingot",
+      "name": "Iron ingot",
+      "industry": "refining",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 22.6,
+      "ask_price": 23.2,
+      "ref_cents": 2260,
+      "ask_cents": 2440
+    },
+    {
+      "id": "steel",
+      "name": "Steel",
+      "industry": "refining",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 51,
+      "ask_price": 53,
+      "ref_cents": 5100,
+      "ask_cents": 5600
+    },
+    {
+      "id": "glass",
+      "name": "Glass",
+      "industry": "refining",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 19.8,
+      "ask_price": 22.8,
+      "ref_cents": 1980,
+      "ask_cents": 2280
+    },
+    {
+      "id": "flux",
+      "name": "Flux",
+      "industry": "refining",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 24.4,
+      "ask_price": 25.6,
+      "ref_cents": 2440,
+      "ask_cents": 2560
+    },
+    {
+      "id": "steel_plate",
+      "name": "Steel plate",
+      "industry": "refining",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 88,
+      "ask_price": 90,
+      "ref_cents": 8800,
+      "ask_cents": 9000
+    },
+    {
+      "id": "copper_ingot",
+      "name": "Copper ingot",
+      "industry": "refining",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 28.6,
+      "ref_cents": 2860,
+      "ask_cents": null
+    },
+    {
+      "id": "aluminium_ingot",
+      "name": "Aluminium ingot",
+      "industry": "refining",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 49.4,
+      "ref_cents": 4940,
+      "ask_cents": null
+    },
+    {
+      "id": "tin_ingot",
+      "name": "Tin ingot",
+      "industry": "refining",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 31.2,
+      "ref_cents": 3120,
+      "ask_cents": null
+    },
+    {
+      "id": "bronze",
+      "name": "Bronze",
+      "industry": "refining",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 62,
+      "ref_cents": 6200,
+      "ask_cents": null
+    },
+    {
+      "id": "ceramic_powder",
+      "name": "Ceramic powder",
+      "industry": "refining",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 24.6,
+      "ref_cents": 2460,
+      "ask_cents": null
+    },
+    {
+      "id": "titanium_ingot",
+      "name": "Titanium ingot",
+      "industry": "refining",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 117,
+      "ref_cents": 11700,
+      "ask_cents": null
+    },
+    {
+      "id": "silicon",
+      "name": "Silicon",
+      "industry": "refining",
+      "tier": 3,
+      "mass_kg": 20,
+      "ref_price": 89,
+      "ref_cents": 8900,
+      "ask_cents": null
+    },
+    {
+      "id": "nickel_ingot",
+      "name": "Nickel ingot",
+      "industry": "refining",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 233,
+      "ref_cents": 23300,
+      "ask_cents": null
+    },
+    {
+      "id": "stainless_steel",
+      "name": "Stainless steel",
+      "industry": "refining",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 167,
+      "ref_cents": 16700,
+      "ask_cents": null
+    },
+    {
+      "id": "rare_earth_conc",
+      "name": "Rare earth conc",
+      "industry": "refining",
+      "tier": 4,
+      "mass_kg": 50,
+      "ref_price": 695,
+      "ref_cents": 69500,
+      "ask_cents": null
+    },
+    {
+      "id": "dense_alloy",
+      "name": "Dense alloy",
+      "industry": "refining",
+      "tier": 4,
+      "mass_kg": 100,
+      "ref_price": 790,
+      "ref_cents": 79000,
+      "ask_cents": null
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum",
+      "industry": "refining",
+      "tier": 4,
+      "mass_kg": 20,
+      "ref_price": 735,
+      "ref_cents": 73500,
+      "ask_cents": null
+    },
+    {
+      "id": "exotic_alloy",
+      "name": "Exotic alloy",
+      "industry": "refining",
+      "tier": 5,
+      "mass_kg": 50,
+      "ref_price": 6450,
+      "ref_cents": 645000,
+      "ask_cents": null
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 16.8,
+      "ask_price": 17.4,
+      "ref_cents": 1680,
+      "ask_cents": 1740
+    },
+    {
+      "id": "fertiliser",
+      "name": "Fertiliser",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 28,
+      "ask_price": 29,
+      "ref_cents": 2800,
+      "ask_cents": 2900
+    },
+    {
+      "id": "oxygen",
+      "name": "Oxygen",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 10.8,
+      "ask_price": 11.6,
+      "ref_cents": 1080,
+      "ask_cents": 1520
+    },
+    {
+      "id": "sulphur",
+      "name": "Sulphur",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 22.4,
+      "ask_price": 23.4,
+      "ref_cents": 2240,
+      "ask_cents": 2340
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 10,
+      "ask_price": 10.6,
+      "ref_cents": 1000,
+      "ask_cents": 1060
+    },
+    {
+      "id": "polymer",
+      "name": "Polymer",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 32,
+      "ask_price": 34,
+      "ref_cents": 3200,
+      "ask_cents": 3400
+    },
+    {
+      "id": "concrete",
+      "name": "Concrete",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 100,
+      "ref_price": 16.6,
+      "ask_price": 17.4,
+      "ref_cents": 1660,
+      "ask_cents": 1740
+    },
+    {
+      "id": "biogas",
+      "name": "Biogas",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 3.3,
+      "ask_price": 3.5,
+      "ref_cents": 330,
+      "ask_cents": 350
+    },
+    {
+      "id": "drilling_fluid",
+      "name": "Drilling fluid",
+      "industry": "chemicals",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 24.6,
+      "ask_price": 25.8,
+      "ref_cents": 2460,
+      "ask_cents": 2580
+    },
+    {
+      "id": "acid",
+      "name": "Acid",
+      "industry": "chemicals",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 24,
+      "ref_cents": 2400,
+      "ask_cents": null
+    },
+    {
+      "id": "ammonia",
+      "name": "Ammonia",
+      "industry": "chemicals",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 36.8,
+      "ref_cents": 3680,
+      "ask_cents": null
+    },
+    {
+      "id": "lubricant",
+      "name": "Lubricant",
+      "industry": "chemicals",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 56,
+      "ref_cents": 5600,
+      "ask_cents": null
+    },
+    {
+      "id": "seals",
+      "name": "Seals",
+      "industry": "chemicals",
+      "tier": 2,
+      "mass_kg": 10,
+      "ref_price": 56,
+      "ref_cents": 5600,
+      "ask_cents": null
+    },
+    {
+      "id": "coating",
+      "name": "Coating",
+      "industry": "chemicals",
+      "tier": 2,
+      "mass_kg": 20,
+      "ref_price": 85,
+      "ref_cents": 8500,
+      "ask_cents": null
+    },
+    {
+      "id": "coolant",
+      "name": "Coolant",
+      "industry": "chemicals",
+      "tier": 3,
+      "mass_kg": 50,
+      "ref_price": 83,
+      "ref_cents": 8300,
+      "ask_cents": null
+    },
+    {
+      "id": "mining_charges",
+      "name": "Mining charges",
+      "industry": "chemicals",
+      "tier": 3,
+      "mass_kg": 20,
+      "ref_price": 105,
+      "ref_cents": 10500,
+      "ask_cents": null
+    },
+    {
+      "id": "insulation",
+      "name": "Insulation",
+      "industry": "chemicals",
+      "tier": 3,
+      "mass_kg": 50,
+      "ref_price": 97,
+      "ref_cents": 9700,
+      "ask_cents": null
+    },
+    {
+      "id": "rad_shield",
+      "name": "Rad shield",
+      "industry": "chemicals",
+      "tier": 3,
+      "mass_kg": 300,
+      "ref_price": 935,
+      "ref_cents": 93500,
+      "ask_cents": null
+    },
+    {
+      "id": "medicine",
+      "name": "Medicine",
+      "industry": "chemicals",
+      "tier": 4,
+      "mass_kg": 5,
+      "ref_price": 575,
+      "ref_cents": 57500,
+      "ask_cents": null
+    },
+    {
+      "id": "catalyst",
+      "name": "Catalyst",
+      "industry": "chemicals",
+      "tier": 4,
+      "mass_kg": 10,
+      "ref_price": 660,
+      "ref_cents": 66000,
+      "ask_cents": null
+    },
+    {
+      "id": "fuel_cell",
+      "name": "Fuel cell",
+      "industry": "chemicals",
+      "tier": 4,
+      "mass_kg": 10,
+      "ref_price": 575,
+      "ref_cents": 57500,
+      "ask_cents": null
+    },
+    {
+      "id": "fusion_fuel",
+      "name": "Fusion fuel",
+      "industry": "chemicals",
+      "tier": 5,
+      "mass_kg": 10,
+      "ref_price": 4630,
+      "ref_cents": 463000,
+      "ask_cents": null
+    },
+    {
+      "id": "grain",
+      "name": "Grain",
+      "industry": "agriculture",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 16.2,
+      "ask_price": 17,
+      "ref_cents": 1620,
+      "ask_cents": 1700
+    },
+    {
+      "id": "algae",
+      "name": "Algae",
+      "industry": "agriculture",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 21.4,
+      "ask_price": 22.2,
+      "ref_cents": 2140,
+      "ask_cents": 2220
+    },
+    {
+      "id": "canola",
+      "name": "Canola",
+      "industry": "agriculture",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 18,
+      "ask_price": 19,
+      "ref_cents": 1800,
+      "ask_cents": 1900
+    },
+    {
+      "id": "chicken_scratch",
+      "name": "Chicken scratch",
+      "industry": "agriculture",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 100,
+      "ref_cents": 10000,
+      "ask_cents": null
+    },
+    {
+      "id": "oilseed",
+      "name": "Oilseed",
+      "industry": "agriculture",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 26.2,
+      "ref_cents": 2620,
+      "ask_cents": null
+    },
+    {
+      "id": "fibre",
+      "name": "Fibre",
+      "industry": "agriculture",
+      "tier": 2,
+      "mass_kg": 30,
+      "ref_price": 25.2,
+      "ref_cents": 2520,
+      "ask_cents": null
+    },
+    {
+      "id": "mycelium",
+      "name": "Mycelium",
+      "industry": "agriculture",
+      "tier": 2,
+      "mass_kg": 30,
+      "ref_price": 30,
+      "ref_cents": 3000,
+      "ask_cents": null
+    },
+    {
+      "id": "chickens",
+      "name": "Chickens",
+      "industry": "agriculture",
+      "tier": 2,
+      "mass_kg": 20,
+      "ref_price": 54,
+      "ref_cents": 5400,
+      "ask_cents": null
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "industry": "agriculture",
+      "tier": 2,
+      "mass_kg": 1,
+      "ref_price": 1000,
+      "only_from": "chicken",
+      "ref_cents": 100000,
+      "ask_cents": null
+    },
+    {
+      "id": "latex",
+      "name": "Latex",
+      "industry": "agriculture",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 28.8,
+      "ref_cents": 2880,
+      "ask_cents": null
+    },
+    {
+      "id": "cattle",
+      "name": "Cattle",
+      "industry": "agriculture",
+      "tier": 3,
+      "mass_kg": 50,
+      "ref_price": 215,
+      "ref_cents": 21500,
+      "ask_cents": null
+    },
+    {
+      "id": "enzymes",
+      "name": "Enzymes",
+      "industry": "agriculture",
+      "tier": 3,
+      "mass_kg": 5,
+      "ref_price": 229,
+      "ref_cents": 22900,
+      "ask_cents": null
+    },
+    {
+      "id": "spider_silk",
+      "name": "Spider silk",
+      "industry": "agriculture",
+      "tier": 3,
+      "mass_kg": 5,
+      "ref_price": 120,
+      "ref_cents": 12000,
+      "ask_cents": null
+    },
+    {
+      "id": "cell_culture",
+      "name": "Cell culture",
+      "industry": "agriculture",
+      "tier": 4,
+      "mass_kg": 5,
+      "ref_price": 585,
+      "ref_cents": 58500,
+      "ask_cents": null
+    },
+    {
+      "id": "bio_resin",
+      "name": "Bio resin",
+      "industry": "agriculture",
+      "tier": 4,
+      "mass_kg": 20,
+      "ref_price": 965,
+      "ref_cents": 96500,
+      "ask_cents": null
+    },
+    {
+      "id": "bio_gel",
+      "name": "Bio gel",
+      "industry": "agriculture",
+      "tier": 5,
+      "mass_kg": 10,
+      "ref_price": 3800,
+      "ref_cents": 380000,
+      "ask_cents": null
+    },
+    {
+      "id": "rations",
+      "name": "Rations",
+      "industry": "provisions",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 20,
+      "ask_price": 20.4,
+      "ref_cents": 2000,
+      "ask_cents": 2040
+    },
+    {
+      "id": "protein_paste",
+      "name": "Protein paste",
+      "industry": "provisions",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 32.2,
+      "ask_price": 33,
+      "ref_cents": 3220,
+      "ask_cents": 3300
+    },
+    {
+      "id": "feed",
+      "name": "Feed",
+      "industry": "provisions",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 29.2,
+      "ref_cents": 2920,
+      "ask_cents": null
+    },
+    {
+      "id": "ethanol",
+      "name": "Ethanol",
+      "industry": "provisions",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 31,
+      "ask_price": 32.2,
+      "ref_cents": 3100,
+      "ask_cents": 3220
+    },
+    {
+      "id": "canned_food",
+      "name": "Canned food",
+      "industry": "provisions",
+      "tier": 2,
+      "mass_kg": 30,
+      "ref_price": 41.8,
+      "ref_cents": 4180,
+      "ask_cents": null
+    },
+    {
+      "id": "field_rations",
+      "name": "Field rations",
+      "industry": "provisions",
+      "tier": 2,
+      "mass_kg": 30,
+      "ref_price": 82,
+      "ref_cents": 8200,
+      "ask_cents": null
+    },
+    {
+      "id": "meals",
+      "name": "Meals",
+      "industry": "provisions",
+      "tier": 3,
+      "mass_kg": 30,
+      "ref_price": 94,
+      "ref_cents": 9400,
+      "ask_cents": null
+    },
+    {
+      "id": "spirits",
+      "name": "Spirits",
+      "industry": "provisions",
+      "tier": 3,
+      "mass_kg": 20,
+      "ref_price": 167,
+      "ref_cents": 16700,
+      "ask_cents": null
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "industry": "provisions",
+      "tier": 3,
+      "mass_kg": 20,
+      "ref_price": 80,
+      "ref_cents": 8000,
+      "ask_cents": null
+    },
+    {
+      "id": "stimulants",
+      "name": "Stimulants",
+      "industry": "provisions",
+      "tier": 4,
+      "mass_kg": 5,
+      "ref_price": 161,
+      "ref_cents": 16100,
+      "ask_cents": null
+    },
+    {
+      "id": "gourmet_meals",
+      "name": "Gourmet meals",
+      "industry": "provisions",
+      "tier": 4,
+      "mass_kg": 20,
+      "ref_price": 615,
+      "ref_cents": 61500,
+      "ask_cents": null
+    },
+    {
+      "id": "luxury_goods",
+      "name": "Luxury goods",
+      "industry": "provisions",
+      "tier": 5,
+      "mass_kg": 10,
+      "ref_price": 3610,
+      "ref_cents": 361000,
+      "ask_cents": null
+    },
+    {
+      "id": "drill_bits",
+      "name": "Drill bits",
+      "industry": "fabrication",
+      "tier": 1,
+      "mass_kg": 20,
+      "ref_price": 49.8,
+      "ask_price": 51,
+      "ref_cents": 4980,
+      "ask_cents": 5100
+    },
+    {
+      "id": "work_tools",
+      "name": "Work tools",
+      "industry": "fabrication",
+      "tier": 1,
+      "mass_kg": 30,
+      "ref_price": 98,
+      "ask_price": 108,
+      "ref_cents": 9800,
+      "ask_cents": 10800
+    },
+    {
+      "id": "bearing_assembly",
+      "name": "Bearing assembly",
+      "industry": "fabrication",
+      "tier": 1,
+      "mass_kg": 20,
+      "ref_price": 69,
+      "ask_price": 70,
+      "ref_cents": 6900,
+      "ask_cents": 7000
+    },
+    {
+      "id": "valve_assembly",
+      "name": "Valve assembly",
+      "industry": "fabrication",
+      "tier": 1,
+      "mass_kg": 20,
+      "ref_price": 43,
+      "ask_price": 43.8,
+      "ref_cents": 4300,
+      "ask_cents": 4380
+    },
+    {
+      "id": "repair_kit",
+      "name": "Repair kit",
+      "industry": "fabrication",
+      "tier": 1,
+      "mass_kg": 50,
+      "ref_price": 260,
+      "ask_price": 265,
+      "ref_cents": 26000,
+      "ask_cents": 26500
+    },
+    {
+      "id": "hull_plate",
+      "name": "Hull plate",
+      "industry": "fabrication",
+      "tier": 1,
+      "mass_kg": 200,
+      "ref_price": 168,
+      "ask_price": 171,
+      "ref_cents": 16800,
+      "ask_cents": 17100
+    },
+    {
+      "id": "arc_rods",
+      "name": "Arc rods",
+      "industry": "fabrication",
+      "tier": 1,
+      "mass_kg": 20,
+      "ref_price": 90,
+      "ask_price": 93,
+      "ref_cents": 9000,
+      "ask_cents": 9300
+    },
+    {
+      "id": "textile",
+      "name": "Textile",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 20,
+      "ref_price": 56,
+      "ref_cents": 5600,
+      "ask_cents": null
+    },
+    {
+      "id": "chemical_engine",
+      "name": "Chemical engine",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 500,
+      "ref_price": 865,
+      "ref_cents": 86500,
+      "ask_cents": null
+    },
+    {
+      "id": "heavy_repair_kit",
+      "name": "Heavy repair kit",
+      "industry": "fabrication",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 455,
+      "ref_cents": 45500,
+      "ask_cents": null
+    },
+    {
+      "id": "fuel_tank",
+      "name": "Fuel tank",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 200,
+      "ref_price": 695,
+      "ref_cents": 69500,
+      "ask_cents": null
+    },
+    {
+      "id": "electric_motor",
+      "name": "Electric motor",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 168,
+      "ref_cents": 16800,
+      "ask_cents": null
+    },
+    {
+      "id": "hydraulic_actuator",
+      "name": "Hydraulic actuator",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 157,
+      "ref_cents": 15700,
+      "ask_cents": null
+    },
+    {
+      "id": "polymer_housing",
+      "name": "Polymer housing",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 20,
+      "ref_price": 67,
+      "ref_cents": 6700,
+      "ask_cents": null
+    },
+    {
+      "id": "pressure_vessel",
+      "name": "Pressure vessel",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 100,
+      "ref_price": 310,
+      "ref_cents": 31000,
+      "ask_cents": null
+    },
+    {
+      "id": "drill_head",
+      "name": "Drill head",
+      "industry": "fabrication",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 122,
+      "ref_cents": 12200,
+      "ask_cents": null
+    },
+    {
+      "id": "precision_parts",
+      "name": "Precision parts",
+      "industry": "fabrication",
+      "tier": 3,
+      "mass_kg": 20,
+      "ref_price": 470,
+      "ref_cents": 47000,
+      "ask_cents": null
+    },
+    {
+      "id": "heat_exchanger",
+      "name": "Heat exchanger",
+      "industry": "fabrication",
+      "tier": 3,
+      "mass_kg": 100,
+      "ref_price": 645,
+      "ref_cents": 64500,
+      "ask_cents": null
+    },
+    {
+      "id": "magnet_assembly",
+      "name": "Magnet assembly",
+      "industry": "fabrication",
+      "tier": 3,
+      "mass_kg": 20,
+      "ref_price": 245,
+      "ref_cents": 24500,
+      "ask_cents": null
+    },
+    {
+      "id": "filtration_unit",
+      "name": "Filtration unit",
+      "industry": "fabrication",
+      "tier": 3,
+      "mass_kg": 20,
+      "ref_price": 185,
+      "ref_cents": 18500,
+      "ask_cents": null
+    },
+    {
+      "id": "robot_arm",
+      "name": "Robot arm",
+      "industry": "fabrication",
+      "tier": 4,
+      "mass_kg": 50,
+      "ref_price": 1390,
+      "ref_cents": 139000,
+      "ask_cents": null
+    },
+    {
+      "id": "turbine",
+      "name": "Turbine",
+      "industry": "fabrication",
+      "tier": 4,
+      "mass_kg": 200,
+      "ref_price": 3710,
+      "ref_cents": 371000,
+      "ask_cents": null
+    },
+    {
+      "id": "fusion_engine",
+      "name": "Fusion engine",
+      "industry": "fabrication",
+      "tier": 5,
+      "mass_kg": 600,
+      "ref_price": 30550,
+      "ref_cents": 3055000,
+      "ask_cents": null
+    },
+    {
+      "id": "research_data",
+      "name": "Research data",
+      "industry": "science",
+      "tier": 1,
+      "mass_kg": 10,
+      "ref_price": 64,
+      "ref_cents": 6400,
+      "ask_cents": 9600
+    },
+    {
+      "id": "copper_wire",
+      "name": "Copper wire",
+      "industry": "science",
+      "tier": 2,
+      "mass_kg": 20,
+      "ref_price": 25.8,
+      "ref_cents": 2580,
+      "ask_cents": null
+    },
+    {
+      "id": "circuit_board",
+      "name": "Circuit board",
+      "industry": "science",
+      "tier": 2,
+      "mass_kg": 5,
+      "ref_price": 101,
+      "ref_cents": 10100,
+      "ask_cents": null
+    },
+    {
+      "id": "optical_lens",
+      "name": "Optical lens",
+      "industry": "science",
+      "tier": 2,
+      "mass_kg": 5,
+      "ref_price": 56,
+      "ref_cents": 5600,
+      "ask_cents": null
+    },
+    {
+      "id": "solar_panel",
+      "name": "Solar panel",
+      "industry": "science",
+      "tier": 2,
+      "mass_kg": 50,
+      "ref_price": 156,
+      "ref_cents": 15600,
+      "ask_cents": null
+    },
+    {
+      "id": "data_slate",
+      "name": "Data slate",
+      "industry": "science",
+      "tier": 2,
+      "mass_kg": 2,
+      "ref_price": 395,
+      "ref_cents": 39500,
+      "ask_cents": null
+    },
+    {
+      "id": "microchip",
+      "name": "Microchip",
+      "industry": "science",
+      "tier": 3,
+      "mass_kg": 1,
+      "ref_price": 465,
+      "ref_cents": 46500,
+      "ask_cents": null
+    },
+    {
+      "id": "sensor",
+      "name": "Sensor",
+      "industry": "science",
+      "tier": 3,
+      "mass_kg": 5,
+      "ref_price": 234,
+      "ref_cents": 23400,
+      "ask_cents": null
+    },
+    {
+      "id": "display_panel",
+      "name": "Display panel",
+      "industry": "science",
+      "tier": 3,
+      "mass_kg": 5,
+      "ref_price": 495,
+      "ref_cents": 49500,
+      "ask_cents": null
+    },
+    {
+      "id": "comms_unit",
+      "name": "Comms unit",
+      "industry": "science",
+      "tier": 3,
+      "mass_kg": 10,
+      "ref_price": 425,
+      "ref_cents": 42500,
+      "ask_cents": null
+    },
+    {
+      "id": "data_matrix",
+      "name": "Data matrix",
+      "industry": "science",
+      "tier": 3,
+      "mass_kg": 2,
+      "ref_price": 1680,
+      "ref_cents": 168000,
+      "ask_cents": null
+    },
+    {
+      "id": "data_vault",
+      "name": "Data vault",
+      "industry": "science",
+      "tier": 4,
+      "mass_kg": 20,
+      "ref_price": 5100,
+      "ref_cents": 510000,
+      "ask_cents": null
+    },
+    {
+      "id": "autopilot",
+      "name": "Autopilot",
+      "industry": "science",
+      "tier": 3,
+      "mass_kg": 50,
+      "ref_price": 1700,
+      "ref_cents": 170000,
+      "ask_cents": null
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "industry": "science",
+      "tier": 4,
+      "mass_kg": 10,
+      "ref_price": 540,
+      "ref_cents": 54000,
+      "ask_cents": null
+    },
+    {
+      "id": "electrical_kit",
+      "name": "Electrical kit",
+      "industry": "science",
+      "tier": 4,
+      "mass_kg": 30,
+      "ref_price": 4830,
+      "ref_cents": 483000,
+      "ask_cents": null
+    },
+    {
+      "id": "superconductor",
+      "name": "Superconductor",
+      "industry": "science",
+      "tier": 4,
+      "mass_kg": 10,
+      "ref_price": 1690,
+      "ref_cents": 169000,
+      "ask_cents": null
+    },
+    {
+      "id": "ion_engine",
+      "name": "Ion engine",
+      "industry": "science",
+      "tier": 4,
+      "mass_kg": 400,
+      "ref_price": 10650,
+      "ref_cents": 1065000,
+      "ask_cents": null
+    },
+    {
+      "id": "navigation_computer",
+      "name": "Navigation computer",
+      "industry": "science",
+      "tier": 4,
+      "mass_kg": 5,
+      "ref_price": 3240,
+      "ref_cents": 324000,
+      "ask_cents": null
+    },
+    {
+      "id": "automation_controller",
+      "name": "Automation controller",
+      "industry": "science",
+      "tier": 4,
+      "mass_kg": 10,
+      "ref_price": 4540,
+      "ref_cents": 454000,
+      "ask_cents": null
+    },
+    {
+      "id": "quantum_core",
+      "name": "Quantum core",
+      "industry": "science",
+      "tier": 5,
+      "mass_kg": 2,
+      "ref_price": 17100,
+      "ref_cents": 1710000,
+      "ask_cents": null
+    },
+    {
+      "id": "basic_kit",
+      "name": "Basic kit",
+      "industry": "construction",
+      "tier": 1,
+      "mass_kg": 200,
+      "ref_price": 325,
+      "ask_price": 330,
+      "ref_cents": 32500,
+      "ask_cents": 33000
+    },
+    {
+      "id": "light_frame",
+      "name": "Light frame",
+      "industry": "construction",
+      "tier": 1,
+      "mass_kg": 2000,
+      "ref_price": 1470,
+      "ask_price": 1500,
+      "ref_cents": 147000,
+      "ask_cents": 150000
+    },
+    {
+      "id": "steel_beam",
+      "name": "Steel beam",
+      "industry": "construction",
+      "tier": 1,
+      "mass_kg": 200,
+      "ref_price": 104,
+      "ask_price": 106,
+      "ref_cents": 10400,
+      "ask_cents": 10600
+    },
+    {
+      "id": "standard_kit",
+      "name": "Standard kit",
+      "industry": "construction",
+      "tier": 2,
+      "mass_kg": 200,
+      "ref_price": 385,
+      "ref_cents": 38500,
+      "ask_cents": null
+    },
+    {
+      "id": "cargo_section",
+      "name": "Cargo section",
+      "industry": "construction",
+      "tier": 2,
+      "mass_kg": 300,
+      "ref_price": 1050,
+      "ref_cents": 105000,
+      "ask_cents": null
+    },
+    {
+      "id": "habitat_section",
+      "name": "Habitat section",
+      "industry": "construction",
+      "tier": 2,
+      "mass_kg": 300,
+      "ref_price": 1610,
+      "ref_cents": 161000,
+      "ask_cents": null
+    },
+    {
+      "id": "structural_frame",
+      "name": "Structural frame",
+      "industry": "construction",
+      "tier": 2,
+      "mass_kg": 200,
+      "ref_price": 515,
+      "ref_cents": 51500,
+      "ask_cents": null
+    },
+    {
+      "id": "shielding",
+      "name": "Shielding",
+      "industry": "construction",
+      "tier": 2,
+      "mass_kg": 300,
+      "ref_price": 202,
+      "ref_cents": 20200,
+      "ask_cents": null
+    },
+    {
+      "id": "advanced_kit",
+      "name": "Advanced kit",
+      "industry": "construction",
+      "tier": 3,
+      "mass_kg": 150,
+      "ref_price": 2500,
+      "ref_cents": 250000,
+      "ask_cents": null
+    },
+    {
+      "id": "heavy_frame",
+      "name": "Heavy frame",
+      "industry": "construction",
+      "tier": 3,
+      "mass_kg": 8000,
+      "ref_price": 6800,
+      "ref_cents": 680000,
+      "ask_cents": null
+    },
+    {
+      "id": "life_support_unit",
+      "name": "Life support unit",
+      "industry": "construction",
+      "tier": 3,
+      "mass_kg": 200,
+      "ref_price": 1210,
+      "ref_cents": 121000,
+      "ask_cents": null
+    },
+    {
+      "id": "hull_section",
+      "name": "Hull section",
+      "industry": "construction",
+      "tier": 3,
+      "mass_kg": 500,
+      "ref_price": 1100,
+      "ref_cents": 110000,
+      "ask_cents": null
+    },
+    {
+      "id": "reactor_shell",
+      "name": "Reactor shell",
+      "industry": "construction",
+      "tier": 4,
+      "mass_kg": 2000,
+      "ref_price": 4910,
+      "ref_cents": 491000,
+      "ask_cents": null
+    },
+    {
+      "id": "pressure_dome",
+      "name": "Pressure dome",
+      "industry": "construction",
+      "tier": 4,
+      "mass_kg": 1000,
+      "ref_price": 6400,
+      "ref_cents": 640000,
+      "ask_cents": null
+    },
+    {
+      "id": "drive_nacelle",
+      "name": "Drive nacelle",
+      "industry": "construction",
+      "tier": 4,
+      "mass_kg": 300,
+      "ref_price": 2510,
+      "ref_cents": 251000,
+      "ask_cents": null
+    },
+    {
+      "id": "industrial_kit",
+      "name": "Industrial kit",
+      "industry": "construction",
+      "tier": 4,
+      "mass_kg": 150,
+      "ref_price": 22850,
+      "ref_cents": 2285000,
+      "ask_cents": null
+    },
+    {
+      "id": "elite_kit",
+      "name": "Elite kit",
+      "industry": "construction",
+      "tier": 5,
+      "mass_kg": 100,
+      "ref_price": 35550,
+      "ref_cents": 3555000,
+      "ask_cents": null
+    },
+    {
+      "id": "jump_coil",
+      "name": "Jump coil",
+      "industry": "construction",
+      "tier": 5,
+      "mass_kg": 500,
+      "ref_price": 54400,
+      "ref_cents": 5440000,
+      "ask_cents": null
+    }
+  ],
+  "buildings": [
+    {
+      "id": "hq",
+      "kind": "hq",
+      "power_mw": 6,
+      "storage_t": 500,
+      "houses": {
+        "labourer": 40
+      },
+      "eats_per_hour": {
+        "rations": 4,
+        "water": 5
+      },
+      "build": {
+        "basic_kit": 56
+      },
+      "level_cost_growth": 1.6,
+      "late_build": [
+        {
+          "from_level": 3,
+          "kit": "standard_kit",
+          "qty": 122
+        },
+        {
+          "from_level": 4,
+          "kit": "advanced_kit",
+          "qty": 30
+        },
+        {
+          "from_level": 5,
+          "kit": "industrial_kit",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "id": "habitat_labourer",
+      "kind": "habitat",
+      "power_mw": -1,
+      "houses": {
+        "labourer": 60
+      },
+      "eats_per_hour": {
+        "rations": 8,
+        "water": 5
+      },
+      "build": {
+        "basic_kit": 56
+      }
+    },
+    {
+      "id": "habitat_technician",
+      "kind": "habitat",
+      "power_mw": -1,
+      "houses": {
+        "technician": 50
+      },
+      "eats_per_hour": {
+        "canned_food": 2,
+        "water": 4,
+        "oxygen": 2,
+        "work_tools": 2
+      },
+      "build": {
+        "standard_kit": 94
+      }
+    },
+    {
+      "id": "habitat_engineer",
+      "kind": "habitat",
+      "power_mw": -2,
+      "houses": {
+        "engineer": 40
+      },
+      "eats_per_hour": {
+        "meals": 4,
+        "chickens": 2,
+        "spirits": 1,
+        "oxygen": 2
+      },
+      "build": {
+        "advanced_kit": 29
+      }
+    },
+    {
+      "id": "habitat_scientist",
+      "kind": "habitat",
+      "power_mw": -2,
+      "houses": {
+        "scientist": 30
+      },
+      "eats_per_hour": {
+        "meals": 4,
+        "spirits": 1,
+        "oxygen": 2,
+        "coffee": 1
+      },
+      "build": {
+        "advanced_kit": 29
+      }
+    },
+    {
+      "id": "generator",
+      "kind": "generator",
+      "power_mw": 30,
+      "burns_per_hour": {
+        "fuel": 3
+      },
+      "uses_one_per_hours": {
+        "basic_kit": 24
+      },
+      "build": {
+        "basic_kit": 56
+      }
+    },
+    {
+      "id": "fission_plant",
+      "kind": "generator",
+      "power_mw": 90,
+      "burns_per_hour": {
+        "water": 6
+      },
+      "uses_one_per_hours": {
+        "fuel_cell": 6,
+        "reactor_shell": 168,
+        "standard_kit": 24
+      },
+      "build": {
+        "standard_kit": 94
+      }
+    },
+    {
+      "id": "fusion_reactor",
+      "kind": "generator",
+      "power_mw": 300,
+      "burns_per_hour": {
+        "water": 20
+      },
+      "uses_one_per_hours": {
+        "fusion_fuel": 16,
+        "automation_controller": 48,
+        "elite_kit": 240
+      },
+      "build": {
+        "elite_kit": 9
+      }
+    },
+    {
+      "id": "cantina",
+      "kind": "amenity",
+      "power_mw": -2,
+      "serves": {
+        "labourer": 500,
+        "technician": 500
+      },
+      "uses_one_per_hours": {
+        "stimulants": 2,
+        "spirits": 2
+      },
+      "build": {
+        "industrial_kit": 7
+      }
+    },
+    {
+      "id": "clinic",
+      "kind": "amenity",
+      "power_mw": -2,
+      "serves": {
+        "engineer": 300
+      },
+      "uses_one_per_hours": {
+        "bio_gel": 12,
+        "medicine": 8
+      },
+      "build": {
+        "industrial_kit": 7
+      }
+    },
+    {
+      "id": "holo_theatre",
+      "kind": "amenity",
+      "power_mw": -3,
+      "serves": {
+        "scientist": 400
+      },
+      "uses_one_per_hours": {
+        "luxury_goods": 10,
+        "gourmet_meals": 8
+      },
+      "build": {
+        "elite_kit": 9
+      }
+    },
+    {
+      "id": "warehouse",
+      "kind": "warehouse",
+      "power_mw": -1,
+      "storage_t": 800,
+      "build": {
+        "basic_kit": 56
+      },
+      "level_cost_growth": 1.15
+    },
+    {
+      "id": "mine",
+      "kind": "production",
+      "industry": "extraction",
+      "workers": {
+        "labourer": 20
+      },
+      "power_mw": -4,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "pump",
+      "kind": "production",
+      "industry": "extraction",
+      "workers": {
+        "labourer": 10
+      },
+      "power_mw": -3,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "gas_collector",
+      "kind": "production",
+      "industry": "extraction",
+      "workers": {
+        "labourer": 10
+      },
+      "power_mw": -6,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "bore_mine",
+      "kind": "production",
+      "industry": "extraction",
+      "workers": {
+        "technician": 15
+      },
+      "power_mw": -8,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "deep_mine",
+      "kind": "production",
+      "industry": "extraction",
+      "workers": {
+        "engineer": 20
+      },
+      "power_mw": -10,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    },
+    {
+      "id": "smelter",
+      "kind": "production",
+      "industry": "refining",
+      "workers": {
+        "labourer": 30
+      },
+      "power_mw": -8,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "foundry",
+      "kind": "production",
+      "industry": "refining",
+      "workers": {
+        "technician": 20
+      },
+      "power_mw": -12,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "refinery",
+      "kind": "production",
+      "industry": "refining",
+      "workers": {
+        "engineer": 25
+      },
+      "power_mw": -14,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    },
+    {
+      "id": "chem_plant",
+      "kind": "production",
+      "industry": "chemicals",
+      "workers": {
+        "labourer": 20
+      },
+      "power_mw": -6,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "synthesis_plant",
+      "kind": "production",
+      "industry": "chemicals",
+      "workers": {
+        "technician": 15
+      },
+      "power_mw": -8,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "reactor_hall",
+      "kind": "production",
+      "industry": "chemicals",
+      "workers": {
+        "scientist": 20
+      },
+      "power_mw": -12,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    },
+    {
+      "id": "farm",
+      "kind": "production",
+      "industry": "agriculture",
+      "workers": {
+        "labourer": 20
+      },
+      "power_mw": -2,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "ranch",
+      "kind": "production",
+      "industry": "agriculture",
+      "workers": {
+        "technician": 15
+      },
+      "power_mw": -2,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "bioreactor",
+      "kind": "production",
+      "industry": "agriculture",
+      "workers": {
+        "scientist": 15
+      },
+      "power_mw": -10,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    },
+    {
+      "id": "kitchen",
+      "kind": "production",
+      "industry": "provisions",
+      "workers": {
+        "labourer": 15
+      },
+      "power_mw": -3,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "galley",
+      "kind": "production",
+      "industry": "provisions",
+      "workers": {
+        "technician": 15
+      },
+      "power_mw": -4,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "commissary",
+      "kind": "production",
+      "industry": "provisions",
+      "workers": {
+        "engineer": 20
+      },
+      "power_mw": -8,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    },
+    {
+      "id": "workshop",
+      "kind": "production",
+      "industry": "fabrication",
+      "workers": {
+        "labourer": 25
+      },
+      "power_mw": -6,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "machine_shop",
+      "kind": "production",
+      "industry": "fabrication",
+      "workers": {
+        "technician": 20
+      },
+      "power_mw": -8,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "assembler",
+      "kind": "production",
+      "industry": "fabrication",
+      "workers": {
+        "engineer": 25
+      },
+      "power_mw": -12,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    },
+    {
+      "id": "lab",
+      "kind": "production",
+      "industry": "science",
+      "workers": {
+        "labourer": 15
+      },
+      "power_mw": -5,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "electronics_plant",
+      "kind": "production",
+      "industry": "science",
+      "workers": {
+        "technician": 15
+      },
+      "power_mw": -8,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "clean_room",
+      "kind": "production",
+      "industry": "science",
+      "workers": {
+        "scientist": 15
+      },
+      "power_mw": -15,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    },
+    {
+      "id": "yard",
+      "kind": "production",
+      "industry": "construction",
+      "workers": {
+        "labourer": 30
+      },
+      "power_mw": -10,
+      "build": {
+        "basic_kit": 56
+      },
+      "maintain_hours": 29
+    },
+    {
+      "id": "prefab_plant",
+      "kind": "production",
+      "industry": "construction",
+      "workers": {
+        "technician": 25
+      },
+      "power_mw": -12,
+      "build": {
+        "standard_kit": 94
+      },
+      "maintain_hours": 17
+    },
+    {
+      "id": "heavy_yard",
+      "kind": "production",
+      "industry": "construction",
+      "workers": {
+        "engineer": 30
+      },
+      "power_mw": -20,
+      "build": {
+        "advanced_kit": 29
+      },
+      "maintain_hours": 56
+    }
+  ],
+  "recipes": [
+    {
+      "id": "iron_ore",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 2
+      },
+      "output": "iron_ore",
+      "qty": 40,
+      "deposit": "iron"
+    },
+    {
+      "id": "carbon_ore",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 2
+      },
+      "output": "carbon_ore",
+      "qty": 40,
+      "deposit": "carbon"
+    },
+    {
+      "id": "silica_sand",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 2
+      },
+      "output": "silica_sand",
+      "qty": 40,
+      "deposit": "silica"
+    },
+    {
+      "id": "limestone",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 2
+      },
+      "output": "limestone",
+      "qty": 40,
+      "deposit": "limestone"
+    },
+    {
+      "id": "sulphide_ore",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 2
+      },
+      "output": "sulphide_ore",
+      "qty": 40,
+      "deposit": "sulphide",
+      "unlock": 1
+    },
+    {
+      "id": "copper_ore",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 1,
+        "acid": 1
+      },
+      "output": "copper_ore",
+      "qty": 40,
+      "deposit": "copper"
+    },
+    {
+      "id": "aluminium_ore",
+      "building": "mine",
+      "minutes": 15,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 1,
+        "acid": 1
+      },
+      "output": "aluminium_ore",
+      "qty": 20,
+      "deposit": "aluminium"
+    },
+    {
+      "id": "phosphate_rock",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 1,
+        "acid": 1
+      },
+      "output": "phosphate_rock",
+      "qty": 40,
+      "deposit": "phosphate"
+    },
+    {
+      "id": "tin_ore",
+      "building": "mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_bits": 1,
+        "drilling_fluid": 2
+      },
+      "output": "tin_ore",
+      "qty": 40,
+      "deposit": "tin"
+    },
+    {
+      "id": "water",
+      "building": "pump",
+      "minutes": 15,
+      "inputs": {
+        "valve_assembly": 1
+      },
+      "output": "water",
+      "qty": 40,
+      "deposit": "ice"
+    },
+    {
+      "id": "brine",
+      "building": "pump",
+      "minutes": 15,
+      "inputs": {
+        "valve_assembly": 1
+      },
+      "output": "brine",
+      "qty": 20,
+      "deposit": "brine"
+    },
+    {
+      "id": "hydrogen",
+      "building": "gas_collector",
+      "minutes": 15,
+      "inputs": {
+        "valve_assembly": 1
+      },
+      "output": "hydrogen",
+      "qty": 10,
+      "deposit": "gas_vent",
+      "unlock": 1
+    },
+    {
+      "id": "nitrogen",
+      "building": "gas_collector",
+      "minutes": 15,
+      "inputs": {
+        "valve_assembly": 1
+      },
+      "output": "nitrogen",
+      "qty": 10,
+      "deposit": "gas_vent",
+      "needs": {
+        "atmosphere": "!None"
+      }
+    },
+    {
+      "id": "argon",
+      "building": "gas_collector",
+      "minutes": 30,
+      "inputs": {
+        "valve_assembly": 1
+      },
+      "output": "argon",
+      "qty": 10,
+      "deposit": "gas_vent",
+      "needs": {
+        "atmosphere": "!None"
+      }
+    },
+    {
+      "id": "titanium_ore",
+      "building": "bore_mine",
+      "minutes": 15,
+      "inputs": {
+        "drill_head": 1,
+        "lubricant": 1,
+        "field_rations": 1
+      },
+      "output": "titanium_ore",
+      "qty": 20,
+      "deposit": "titanium"
+    },
+    {
+      "id": "nickel_ore",
+      "building": "bore_mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_head": 1,
+        "lubricant": 1,
+        "field_rations": 1
+      },
+      "output": "nickel_ore",
+      "qty": 10,
+      "deposit": "nickel"
+    },
+    {
+      "id": "uranium_ore",
+      "building": "bore_mine",
+      "minutes": 30,
+      "inputs": {
+        "drill_head": 1,
+        "lubricant": 1,
+        "field_rations": 1
+      },
+      "output": "uranium_ore",
+      "qty": 10,
+      "deposit": "uranium"
+    },
+    {
+      "id": "rare_earth_ore",
+      "building": "deep_mine",
+      "minutes": 30,
+      "inputs": {
+        "mining_charges": 1
+      },
+      "output": "rare_earth_ore",
+      "qty": 10,
+      "deposit": "rare_earth"
+    },
+    {
+      "id": "platinum_ore",
+      "building": "deep_mine",
+      "minutes": 60,
+      "inputs": {
+        "mining_charges": 2
+      },
+      "output": "platinum_ore",
+      "qty": 10,
+      "deposit": "platinum"
+    },
+    {
+      "id": "exotic_ore",
+      "building": "deep_mine",
+      "minutes": 60,
+      "inputs": {
+        "mining_charges": 2
+      },
+      "output": "exotic_ore",
+      "qty": 5,
+      "deposit": "exotic"
+    },
+    {
+      "id": "helium_3",
+      "building": "deep_mine",
+      "minutes": 60,
+      "inputs": {
+        "mining_charges": 1
+      },
+      "output": "helium_3",
+      "qty": 5,
+      "deposit": "regolith",
+      "needs": {
+        "atmosphere": "None"
+      },
+      "unlock": 51
+    },
+    {
+      "id": "iron_ingot",
+      "building": "smelter",
+      "minutes": 30,
+      "inputs": {
+        "iron_ore": 54,
+        "flux": 2,
+        "biogas": 2
+      },
+      "output": "iron_ingot",
+      "qty": 24
+    },
+    {
+      "id": "steel",
+      "building": "smelter",
+      "minutes": 60,
+      "inputs": {
+        "iron_ingot": 20,
+        "carbon_ore": 6,
+        "oxygen": 1,
+        "biogas": 4
+      },
+      "output": "steel",
+      "qty": 16
+    },
+    {
+      "id": "glass",
+      "building": "smelter",
+      "minutes": 10,
+      "inputs": {
+        "silica_sand": 8
+      },
+      "output": "glass",
+      "qty": 5,
+      "unlock": 2
+    },
+    {
+      "id": "flux",
+      "building": "smelter",
+      "minutes": 20,
+      "inputs": {
+        "limestone": 12,
+        "salt": 2
+      },
+      "output": "flux",
+      "qty": 8
+    },
+    {
+      "id": "steel_plate",
+      "building": "smelter",
+      "minutes": 15,
+      "inputs": {
+        "steel": 3,
+        "flux": 1
+      },
+      "output": "steel_plate",
+      "qty": 3,
+      "unlock": 1
+    },
+    {
+      "id": "copper_ingot",
+      "building": "smelter",
+      "minutes": 15,
+      "inputs": {
+        "copper_ore": 20,
+        "biogas": 1
+      },
+      "output": "copper_ingot",
+      "qty": 10
+    },
+    {
+      "id": "tin_ingot",
+      "building": "smelter",
+      "minutes": 15,
+      "inputs": {
+        "tin_ore": 20,
+        "carbon_ore": 4,
+        "biogas": 1
+      },
+      "output": "tin_ingot",
+      "qty": 10
+    },
+    {
+      "id": "ceramic_powder",
+      "building": "smelter",
+      "minutes": 15,
+      "inputs": {
+        "silica_sand": 8,
+        "limestone": 8,
+        "aluminium_ore": 2
+      },
+      "output": "ceramic_powder",
+      "qty": 10
+    },
+    {
+      "id": "aluminium_ingot",
+      "building": "foundry",
+      "minutes": 30,
+      "inputs": {
+        "aluminium_ore": 20,
+        "carbon_ore": 4
+      },
+      "output": "aluminium_ingot",
+      "qty": 10
+    },
+    {
+      "id": "bronze",
+      "building": "foundry",
+      "minutes": 30,
+      "inputs": {
+        "copper_ingot": 6,
+        "tin_ingot": 2
+      },
+      "output": "bronze",
+      "qty": 8
+    },
+    {
+      "id": "titanium_ingot",
+      "building": "foundry",
+      "minutes": 30,
+      "inputs": {
+        "titanium_ore": 20,
+        "argon": 2
+      },
+      "output": "titanium_ingot",
+      "qty": 8
+    },
+    {
+      "id": "silicon",
+      "building": "foundry",
+      "minutes": 30,
+      "inputs": {
+        "silica_sand": 10,
+        "carbon_ore": 5,
+        "argon": 1
+      },
+      "output": "silicon",
+      "qty": 6
+    },
+    {
+      "id": "nickel_ingot",
+      "building": "foundry",
+      "minutes": 30,
+      "inputs": {
+        "nickel_ore": 10,
+        "flux": 2,
+        "hydrogen": 4
+      },
+      "output": "nickel_ingot",
+      "qty": 5
+    },
+    {
+      "id": "stainless_steel",
+      "building": "foundry",
+      "minutes": 30,
+      "inputs": {
+        "steel": 8,
+        "nickel_ingot": 2
+      },
+      "output": "stainless_steel",
+      "qty": 8
+    },
+    {
+      "id": "rare_earth_conc",
+      "building": "refinery",
+      "minutes": 60,
+      "inputs": {
+        "rare_earth_ore": 10,
+        "acid": 4
+      },
+      "output": "rare_earth_conc",
+      "qty": 4
+    },
+    {
+      "id": "dense_alloy",
+      "building": "refinery",
+      "minutes": 60,
+      "inputs": {
+        "steel": 10,
+        "rare_earth_conc": 1,
+        "uranium_ore": 2
+      },
+      "output": "dense_alloy",
+      "qty": 4,
+      "needs": {
+        "gravity": "High"
+      }
+    },
+    {
+      "id": "platinum",
+      "building": "refinery",
+      "minutes": 60,
+      "inputs": {
+        "platinum_ore": 10,
+        "argon": 2,
+        "acid": 2
+      },
+      "output": "platinum",
+      "qty": 5
+    },
+    {
+      "id": "exotic_alloy",
+      "building": "refinery",
+      "minutes": 120,
+      "inputs": {
+        "exotic_ore": 5,
+        "dense_alloy": 4,
+        "catalyst": 1
+      },
+      "output": "exotic_alloy",
+      "qty": 2
+    },
+    {
+      "id": "fuel",
+      "building": "chem_plant",
+      "minutes": 15,
+      "inputs": {
+        "carbon_ore": 4,
+        "hydrogen": 5,
+        "ethanol": 1
+      },
+      "output": "fuel",
+      "qty": 10,
+      "unlock": 2
+    },
+    {
+      "id": "fertiliser",
+      "building": "chem_plant",
+      "minutes": 10,
+      "inputs": {
+        "brine": 5,
+        "sulphur": 1,
+        "algae": 1
+      },
+      "output": "fertiliser",
+      "qty": 4
+    },
+    {
+      "id": "oxygen",
+      "building": "chem_plant",
+      "minutes": 15,
+      "inputs": {
+        "water": 10
+      },
+      "output": "oxygen",
+      "qty": 8
+    },
+    {
+      "id": "sulphur",
+      "building": "chem_plant",
+      "minutes": 5,
+      "inputs": {
+        "sulphide_ore": 4
+      },
+      "output": "sulphur",
+      "qty": 2,
+      "unlock": 1
+    },
+    {
+      "id": "salt",
+      "building": "chem_plant",
+      "minutes": 10,
+      "inputs": {
+        "brine": 4
+      },
+      "output": "salt",
+      "qty": 6
+    },
+    {
+      "id": "polymer",
+      "building": "chem_plant",
+      "minutes": 30,
+      "inputs": {
+        "carbon_ore": 10,
+        "water": 5
+      },
+      "output": "polymer",
+      "qty": 6,
+      "unlock": 1
+    },
+    {
+      "id": "concrete",
+      "building": "chem_plant",
+      "minutes": 10,
+      "inputs": {
+        "limestone": 3,
+        "silica_sand": 3,
+        "water": 2
+      },
+      "output": "concrete",
+      "qty": 5
+    },
+    {
+      "id": "biogas",
+      "building": "chem_plant",
+      "minutes": 30,
+      "inputs": {
+        "canola": 3,
+        "grain": 1
+      },
+      "output": "biogas",
+      "qty": 60,
+      "unlock": 3
+    },
+    {
+      "id": "drilling_fluid",
+      "building": "chem_plant",
+      "minutes": 15,
+      "inputs": {
+        "canola": 2,
+        "brine": 5
+      },
+      "output": "drilling_fluid",
+      "qty": 5,
+      "unlock": 4
+    },
+    {
+      "id": "acid",
+      "building": "chem_plant",
+      "minutes": 15,
+      "inputs": {
+        "sulphide_ore": 4,
+        "water": 6
+      },
+      "output": "acid",
+      "qty": 6
+    },
+    {
+      "id": "ammonia",
+      "building": "synthesis_plant",
+      "minutes": 15,
+      "inputs": {
+        "nitrogen": 4,
+        "hydrogen": 6
+      },
+      "output": "ammonia",
+      "qty": 6
+    },
+    {
+      "id": "lubricant",
+      "building": "synthesis_plant",
+      "minutes": 30,
+      "inputs": {
+        "oilseed": 3,
+        "hydrogen": 4
+      },
+      "output": "lubricant",
+      "qty": 6
+    },
+    {
+      "id": "seals",
+      "building": "synthesis_plant",
+      "minutes": 15,
+      "inputs": {
+        "polymer": 1,
+        "latex": 2,
+        "sulphur": 1
+      },
+      "output": "seals",
+      "qty": 4
+    },
+    {
+      "id": "coating",
+      "building": "synthesis_plant",
+      "minutes": 30,
+      "inputs": {
+        "iron_ore": 4,
+        "polymer": 2,
+        "ethanol": 1
+      },
+      "output": "coating",
+      "qty": 4
+    },
+    {
+      "id": "coolant",
+      "building": "synthesis_plant",
+      "minutes": 30,
+      "inputs": {
+        "water": 10,
+        "nitrogen": 5,
+        "ammonia": 1
+      },
+      "output": "coolant",
+      "qty": 6,
+      "needs": {
+        "temperature": "Cryogenic"
+      }
+    },
+    {
+      "id": "mining_charges",
+      "building": "synthesis_plant",
+      "minutes": 30,
+      "inputs": {
+        "ammonia": 4,
+        "acid": 2,
+        "polymer": 2
+      },
+      "output": "mining_charges",
+      "qty": 6,
+      "unlock": 26
+    },
+    {
+      "id": "insulation",
+      "building": "synthesis_plant",
+      "minutes": 30,
+      "inputs": {
+        "ceramic_powder": 4,
+        "mycelium": 4
+      },
+      "output": "insulation",
+      "qty": 6
+    },
+    {
+      "id": "rad_shield",
+      "building": "synthesis_plant",
+      "minutes": 30,
+      "inputs": {
+        "shielding": 1,
+        "coolant": 2,
+        "latex": 2,
+        "polymer": 2,
+        "uranium_ore": 1
+      },
+      "output": "rad_shield",
+      "qty": 1
+    },
+    {
+      "id": "medicine",
+      "building": "reactor_hall",
+      "minutes": 60,
+      "inputs": {
+        "acid": 2,
+        "cell_culture": 1,
+        "ethanol": 1,
+        "enzymes": 1,
+        "stimulants": 1
+      },
+      "output": "medicine",
+      "qty": 5
+    },
+    {
+      "id": "catalyst",
+      "building": "reactor_hall",
+      "minutes": 60,
+      "inputs": {
+        "acid": 4,
+        "platinum": 1
+      },
+      "output": "catalyst",
+      "qty": 4,
+      "needs": {
+        "atmosphere": "Toxic"
+      }
+    },
+    {
+      "id": "fuel_cell",
+      "building": "reactor_hall",
+      "minutes": 60,
+      "inputs": {
+        "uranium_ore": 4,
+        "acid": 2,
+        "shielding": 1
+      },
+      "output": "fuel_cell",
+      "qty": 4
+    },
+    {
+      "id": "fusion_fuel",
+      "building": "reactor_hall",
+      "minutes": 120,
+      "inputs": {
+        "helium_3": 4,
+        "coolant": 2,
+        "catalyst": 1
+      },
+      "output": "fusion_fuel",
+      "qty": 2
+    },
+    {
+      "id": "grain",
+      "building": "farm",
+      "minutes": 30,
+      "inputs": {
+        "water": 8,
+        "fertiliser": 2,
+        "valve_assembly": 1
+      },
+      "output": "grain",
+      "qty": 15
+    },
+    {
+      "id": "algae",
+      "building": "farm",
+      "minutes": 10,
+      "inputs": {
+        "brine": 4,
+        "fertiliser": 1
+      },
+      "output": "algae",
+      "qty": 4
+    },
+    {
+      "id": "canola",
+      "building": "farm",
+      "minutes": 30,
+      "inputs": {
+        "water": 5,
+        "fertiliser": 2
+      },
+      "output": "canola",
+      "qty": 10,
+      "unlock": 3
+    },
+    {
+      "id": "chicken_scratch",
+      "building": "farm",
+      "minutes": 60,
+      "inputs": {
+        "canola": 5,
+        "grain": 10
+      },
+      "output": "chicken_scratch",
+      "qty": 5,
+      "unlock": 4
+    },
+    {
+      "id": "oilseed",
+      "building": "farm",
+      "minutes": 30,
+      "inputs": {
+        "water": 8,
+        "fertiliser": 2
+      },
+      "output": "oilseed",
+      "qty": 10
+    },
+    {
+      "id": "fibre",
+      "building": "farm",
+      "minutes": 30,
+      "inputs": {
+        "water": 10,
+        "fertiliser": 1,
+        "phosphate_rock": 2
+      },
+      "output": "fibre",
+      "qty": 10
+    },
+    {
+      "id": "mycelium",
+      "building": "farm",
+      "minutes": 30,
+      "inputs": {
+        "fibre": 2,
+        "water": 4
+      },
+      "output": "mycelium",
+      "qty": 8
+    },
+    {
+      "id": "latex",
+      "building": "farm",
+      "minutes": 30,
+      "inputs": {
+        "water": 8,
+        "fertiliser": 1
+      },
+      "output": "latex",
+      "qty": 8
+    },
+    {
+      "id": "chickens",
+      "building": "ranch",
+      "minutes": 30,
+      "inputs": {
+        "feed": 4,
+        "water": 4
+      },
+      "output": "chickens",
+      "qty": 6
+    },
+    {
+      "id": "cattle",
+      "building": "ranch",
+      "minutes": 60,
+      "inputs": {
+        "feed": 6,
+        "water": 6
+      },
+      "output": "cattle",
+      "qty": 4,
+      "needs": {
+        "atmosphere": "Breathable"
+      },
+      "unlock": 20
+    },
+    {
+      "id": "spider_silk",
+      "building": "ranch",
+      "minutes": 30,
+      "inputs": {
+        "feed": 3,
+        "mycelium": 2
+      },
+      "output": "spider_silk",
+      "qty": 4,
+      "unlock": 15
+    },
+    {
+      "id": "enzymes",
+      "building": "bioreactor",
+      "minutes": 30,
+      "inputs": {
+        "mycelium": 3,
+        "algae": 2,
+        "ammonia": 1,
+        "cattle": 1
+      },
+      "output": "enzymes",
+      "qty": 4
+    },
+    {
+      "id": "cell_culture",
+      "building": "bioreactor",
+      "minutes": 60,
+      "inputs": {
+        "cattle": 1,
+        "algae": 4,
+        "ethanol": 2,
+        "filtration_unit": 1,
+        "enzymes": 1
+      },
+      "output": "cell_culture",
+      "qty": 4
+    },
+    {
+      "id": "bio_resin",
+      "building": "bioreactor",
+      "minutes": 60,
+      "inputs": {
+        "oilseed": 4,
+        "enzymes": 1,
+        "algae": 2
+      },
+      "output": "bio_resin",
+      "qty": 2
+    },
+    {
+      "id": "bio_gel",
+      "building": "bioreactor",
+      "minutes": 120,
+      "inputs": {
+        "cell_culture": 1,
+        "fibre": 2,
+        "medicine": 1,
+        "bio_resin": 1
+      },
+      "output": "bio_gel",
+      "qty": 2,
+      "needs": {
+        "temperature": "Temperate"
+      }
+    },
+    {
+      "id": "rations",
+      "building": "kitchen",
+      "minutes": 30,
+      "inputs": {
+        "grain": 9,
+        "protein_paste": 3,
+        "salt": 4
+      },
+      "output": "rations",
+      "qty": 20
+    },
+    {
+      "id": "protein_paste",
+      "building": "kitchen",
+      "minutes": 5,
+      "inputs": {
+        "algae": 2,
+        "water": 1
+      },
+      "output": "protein_paste",
+      "qty": 2
+    },
+    {
+      "id": "ethanol",
+      "building": "kitchen",
+      "minutes": 30,
+      "inputs": {
+        "grain": 8,
+        "water": 4
+      },
+      "output": "ethanol",
+      "qty": 8,
+      "unlock": 1
+    },
+    {
+      "id": "feed",
+      "building": "kitchen",
+      "minutes": 15,
+      "inputs": {
+        "grain": 6,
+        "oilseed": 2,
+        "salt": 1,
+        "phosphate_rock": 1
+      },
+      "output": "feed",
+      "qty": 9
+    },
+    {
+      "id": "canned_food",
+      "building": "kitchen",
+      "minutes": 30,
+      "inputs": {
+        "grain": 4,
+        "protein_paste": 2,
+        "tin_ingot": 1
+      },
+      "output": "canned_food",
+      "qty": 8
+    },
+    {
+      "id": "field_rations",
+      "building": "kitchen",
+      "minutes": 30,
+      "inputs": {
+        "canned_food": 2,
+        "protein_paste": 2,
+        "salt": 1
+      },
+      "output": "field_rations",
+      "qty": 4
+    },
+    {
+      "id": "meals",
+      "building": "galley",
+      "minutes": 30,
+      "inputs": {
+        "rations": 4,
+        "chickens": 2,
+        "mycelium": 1
+      },
+      "output": "meals",
+      "qty": 6
+    },
+    {
+      "id": "spirits",
+      "building": "galley",
+      "minutes": 30,
+      "inputs": {
+        "ethanol": 4,
+        "mycelium": 1
+      },
+      "output": "spirits",
+      "qty": 3,
+      "unlock": 20
+    },
+    {
+      "id": "coffee",
+      "building": "galley",
+      "minutes": 30,
+      "inputs": {
+        "mycelium": 2,
+        "grain": 4,
+        "water": 2
+      },
+      "output": "coffee",
+      "qty": 6,
+      "unlock": 20
+    },
+    {
+      "id": "stimulants",
+      "building": "commissary",
+      "minutes": 30,
+      "inputs": {
+        "algae": 4,
+        "acid": 1,
+        "coffee": 1
+      },
+      "output": "stimulants",
+      "qty": 6,
+      "needs": {
+        "temperature": "Hot"
+      },
+      "unlock": 30
+    },
+    {
+      "id": "gourmet_meals",
+      "building": "commissary",
+      "minutes": 60,
+      "inputs": {
+        "meals": 4,
+        "cattle": 1,
+        "enzymes": 1,
+        "coffee": 1
+      },
+      "output": "gourmet_meals",
+      "qty": 4,
+      "unlock": 41
+    },
+    {
+      "id": "luxury_goods",
+      "building": "commissary",
+      "minutes": 120,
+      "inputs": {
+        "gourmet_meals": 2,
+        "spider_silk": 2,
+        "cattle": 1,
+        "spirits": 1
+      },
+      "output": "luxury_goods",
+      "qty": 2
+    },
+    {
+      "id": "drill_bits",
+      "building": "workshop",
+      "minutes": 15,
+      "inputs": {
+        "steel": 3,
+        "bearing_assembly": 1
+      },
+      "output": "drill_bits",
+      "qty": 6
+    },
+    {
+      "id": "work_tools",
+      "building": "workshop",
+      "minutes": 15,
+      "inputs": {
+        "steel": 2,
+        "iron_ingot": 1
+      },
+      "output": "work_tools",
+      "qty": 2
+    },
+    {
+      "id": "bearing_assembly",
+      "building": "workshop",
+      "minutes": 5,
+      "inputs": {
+        "steel_plate": 1,
+        "iron_ingot": 1
+      },
+      "output": "bearing_assembly",
+      "qty": 2
+    },
+    {
+      "id": "valve_assembly",
+      "building": "workshop",
+      "minutes": 15,
+      "inputs": {
+        "iron_ingot": 4,
+        "steel_plate": 2
+      },
+      "output": "valve_assembly",
+      "qty": 8
+    },
+    {
+      "id": "repair_kit",
+      "building": "workshop",
+      "minutes": 15,
+      "inputs": {
+        "hull_plate": 2,
+        "steel": 2
+      },
+      "output": "repair_kit",
+      "qty": 2,
+      "unlock": 1
+    },
+    {
+      "id": "hull_plate",
+      "building": "workshop",
+      "minutes": 30,
+      "inputs": {
+        "steel": 10
+      },
+      "output": "hull_plate",
+      "qty": 4,
+      "unlock": 1
+    },
+    {
+      "id": "arc_rods",
+      "building": "workshop",
+      "minutes": 15,
+      "inputs": {
+        "steel_plate": 1,
+        "oxygen": 2
+      },
+      "output": "arc_rods",
+      "qty": 2,
+      "unlock": 1
+    },
+    {
+      "id": "textile",
+      "building": "workshop",
+      "minutes": 15,
+      "inputs": {
+        "fibre": 8,
+        "acid": 1
+      },
+      "output": "textile",
+      "qty": 6
+    },
+    {
+      "id": "chemical_engine",
+      "building": "workshop",
+      "minutes": 60,
+      "inputs": {
+        "steel": 6,
+        "copper_ingot": 4
+      },
+      "output": "chemical_engine",
+      "qty": 1
+    },
+    {
+      "id": "fuel_tank",
+      "building": "workshop",
+      "minutes": 30,
+      "inputs": {
+        "pressure_vessel": 1,
+        "steel": 2,
+        "latex": 2
+      },
+      "output": "fuel_tank",
+      "qty": 1
+    },
+    {
+      "id": "polymer_housing",
+      "building": "workshop",
+      "minutes": 15,
+      "inputs": {
+        "polymer": 2,
+        "steel_plate": 1
+      },
+      "output": "polymer_housing",
+      "qty": 4
+    },
+    {
+      "id": "pressure_vessel",
+      "building": "workshop",
+      "minutes": 30,
+      "inputs": {
+        "steel_plate": 4,
+        "valve_assembly": 1
+      },
+      "output": "pressure_vessel",
+      "qty": 2
+    },
+    {
+      "id": "heavy_repair_kit",
+      "building": "machine_shop",
+      "minutes": 30,
+      "inputs": {
+        "hull_plate": 2,
+        "hydraulic_actuator": 1
+      },
+      "output": "heavy_repair_kit",
+      "qty": 2,
+      "unlock": 26
+    },
+    {
+      "id": "electric_motor",
+      "building": "machine_shop",
+      "minutes": 30,
+      "inputs": {
+        "copper_wire": 5,
+        "steel_plate": 2,
+        "bearing_assembly": 1,
+        "lubricant": 1
+      },
+      "output": "electric_motor",
+      "qty": 4
+    },
+    {
+      "id": "hydraulic_actuator",
+      "building": "machine_shop",
+      "minutes": 30,
+      "inputs": {
+        "valve_assembly": 2,
+        "steel_plate": 2,
+        "lubricant": 1,
+        "seals": 1
+      },
+      "output": "hydraulic_actuator",
+      "qty": 4
+    },
+    {
+      "id": "drill_head",
+      "building": "machine_shop",
+      "minutes": 30,
+      "inputs": {
+        "steel_plate": 2,
+        "bronze": 1
+      },
+      "output": "drill_head",
+      "qty": 4
+    },
+    {
+      "id": "magnet_assembly",
+      "building": "machine_shop",
+      "minutes": 30,
+      "inputs": {
+        "nickel_ingot": 2,
+        "copper_wire": 4
+      },
+      "output": "magnet_assembly",
+      "qty": 4,
+      "unlock": 27
+    },
+    {
+      "id": "filtration_unit",
+      "building": "machine_shop",
+      "minutes": 30,
+      "inputs": {
+        "ceramic_powder": 4,
+        "polymer_housing": 2,
+        "textile": 2
+      },
+      "output": "filtration_unit",
+      "qty": 4
+    },
+    {
+      "id": "precision_parts",
+      "building": "assembler",
+      "minutes": 60,
+      "inputs": {
+        "aluminium_ingot": 4,
+        "bronze": 2,
+        "stainless_steel": 2
+      },
+      "output": "precision_parts",
+      "qty": 4,
+      "needs": {
+        "gravity": "Low"
+      }
+    },
+    {
+      "id": "heat_exchanger",
+      "building": "assembler",
+      "minutes": 30,
+      "inputs": {
+        "stainless_steel": 2,
+        "copper_ingot": 4,
+        "coolant": 2,
+        "seals": 1
+      },
+      "output": "heat_exchanger",
+      "qty": 2
+    },
+    {
+      "id": "robot_arm",
+      "building": "assembler",
+      "minutes": 60,
+      "inputs": {
+        "electric_motor": 2,
+        "precision_parts": 1,
+        "circuit_board": 2
+      },
+      "output": "robot_arm",
+      "qty": 2
+    },
+    {
+      "id": "turbine",
+      "building": "assembler",
+      "minutes": 60,
+      "inputs": {
+        "titanium_ingot": 2,
+        "magnet_assembly": 1,
+        "dense_alloy": 1,
+        "heat_exchanger": 1
+      },
+      "output": "turbine",
+      "qty": 1
+    },
+    {
+      "id": "fusion_engine",
+      "building": "assembler",
+      "minutes": 240,
+      "inputs": {
+        "exotic_alloy": 1,
+        "superconductor": 2,
+        "battery": 4,
+        "turbine": 1,
+        "drive_nacelle": 1
+      },
+      "output": "fusion_engine",
+      "qty": 1
+    },
+    {
+      "id": "research_data",
+      "building": "lab",
+      "minutes": 30,
+      "inputs": {
+        "glass": 2,
+        "oxygen": 2,
+        "algae": 1
+      },
+      "output": "research_data",
+      "qty": 3
+    },
+    {
+      "id": "copper_wire",
+      "building": "lab",
+      "minutes": 15,
+      "inputs": {
+        "copper_ingot": 4
+      },
+      "output": "copper_wire",
+      "qty": 8
+    },
+    {
+      "id": "circuit_board",
+      "building": "lab",
+      "minutes": 30,
+      "inputs": {
+        "copper_wire": 4,
+        "polymer": 1,
+        "ethanol": 1,
+        "tin_ingot": 1,
+        "acid": 1
+      },
+      "output": "circuit_board",
+      "qty": 4
+    },
+    {
+      "id": "optical_lens",
+      "building": "lab",
+      "minutes": 15,
+      "inputs": {
+        "glass": 4,
+        "ceramic_powder": 2
+      },
+      "output": "optical_lens",
+      "qty": 4
+    },
+    {
+      "id": "solar_panel",
+      "building": "lab",
+      "minutes": 30,
+      "inputs": {
+        "glass": 4,
+        "copper_wire": 2
+      },
+      "output": "solar_panel",
+      "qty": 2
+    },
+    {
+      "id": "data_slate",
+      "building": "electronics_plant",
+      "minutes": 30,
+      "inputs": {
+        "research_data": 6,
+        "polymer_housing": 1,
+        "ethanol": 2,
+        "copper_wire": 2
+      },
+      "output": "data_slate",
+      "qty": 2,
+      "unlock": 9
+    },
+    {
+      "id": "microchip",
+      "building": "electronics_plant",
+      "minutes": 30,
+      "inputs": {
+        "silicon": 4,
+        "circuit_board": 2
+      },
+      "output": "microchip",
+      "qty": 2
+    },
+    {
+      "id": "sensor",
+      "building": "electronics_plant",
+      "minutes": 30,
+      "inputs": {
+        "silicon": 2,
+        "circuit_board": 1,
+        "optical_lens": 1
+      },
+      "output": "sensor",
+      "qty": 3
+    },
+    {
+      "id": "display_panel",
+      "building": "electronics_plant",
+      "minutes": 30,
+      "inputs": {
+        "glass": 2,
+        "optical_lens": 2,
+        "microchip": 1
+      },
+      "output": "display_panel",
+      "qty": 2
+    },
+    {
+      "id": "comms_unit",
+      "building": "electronics_plant",
+      "minutes": 30,
+      "inputs": {
+        "circuit_board": 2,
+        "copper_wire": 2,
+        "polymer_housing": 1,
+        "solar_panel": 1
+      },
+      "output": "comms_unit",
+      "qty": 2
+    },
+    {
+      "id": "data_matrix",
+      "building": "clean_room",
+      "minutes": 60,
+      "inputs": {
+        "data_slate": 4,
+        "microchip": 1,
+        "mycelium": 6
+      },
+      "output": "data_matrix",
+      "qty": 2,
+      "unlock": 21
+    },
+    {
+      "id": "data_vault",
+      "building": "clean_room",
+      "minutes": 60,
+      "inputs": {
+        "data_matrix": 4,
+        "battery": 2,
+        "cell_culture": 1
+      },
+      "output": "data_vault",
+      "qty": 2,
+      "unlock": 35
+    },
+    {
+      "id": "autopilot",
+      "building": "electronics_plant",
+      "minutes": 60,
+      "inputs": {
+        "circuit_board": 2,
+        "comms_unit": 1,
+        "electric_motor": 2
+      },
+      "output": "autopilot",
+      "qty": 1,
+      "unlock": 16
+    },
+    {
+      "id": "battery",
+      "building": "clean_room",
+      "minutes": 30,
+      "inputs": {
+        "rare_earth_conc": 1,
+        "acid": 2,
+        "copper_ingot": 2
+      },
+      "output": "battery",
+      "qty": 3
+    },
+    {
+      "id": "electrical_kit",
+      "building": "clean_room",
+      "minutes": 60,
+      "inputs": {
+        "microchip": 2,
+        "battery": 2,
+        "comms_unit": 1,
+        "platinum": 1
+      },
+      "output": "electrical_kit",
+      "qty": 1
+    },
+    {
+      "id": "superconductor",
+      "building": "clean_room",
+      "minutes": 60,
+      "inputs": {
+        "rare_earth_conc": 2,
+        "copper_wire": 4,
+        "coolant": 2,
+        "insulation": 1
+      },
+      "output": "superconductor",
+      "qty": 2,
+      "needs": {
+        "temperature": "Cryogenic"
+      },
+      "unlock": 32
+    },
+    {
+      "id": "ion_engine",
+      "building": "clean_room",
+      "minutes": 240,
+      "inputs": {
+        "superconductor": 4,
+        "magnet_assembly": 4,
+        "fuel_cell": 2,
+        "drive_nacelle": 1,
+        "navigation_computer": 1
+      },
+      "output": "ion_engine",
+      "qty": 2,
+      "unlock": 33
+    },
+    {
+      "id": "navigation_computer",
+      "building": "clean_room",
+      "minutes": 60,
+      "inputs": {
+        "microchip": 1,
+        "sensor": 1,
+        "display_panel": 1,
+        "comms_unit": 1
+      },
+      "output": "navigation_computer",
+      "qty": 1
+    },
+    {
+      "id": "automation_controller",
+      "building": "clean_room",
+      "minutes": 60,
+      "inputs": {
+        "microchip": 1,
+        "robot_arm": 1,
+        "display_panel": 1,
+        "battery": 1
+      },
+      "output": "automation_controller",
+      "qty": 1
+    },
+    {
+      "id": "quantum_core",
+      "building": "clean_room",
+      "minutes": 120,
+      "inputs": {
+        "superconductor": 2,
+        "microchip": 2,
+        "exotic_alloy": 1,
+        "helium_3": 1
+      },
+      "output": "quantum_core",
+      "qty": 1,
+      "needs": {
+        "gravity": "Low"
+      }
+    },
+    {
+      "id": "basic_kit",
+      "building": "yard",
+      "minutes": 30,
+      "inputs": {
+        "steel_beam": 3,
+        "concrete": 5,
+        "work_tools": 1
+      },
+      "output": "basic_kit",
+      "qty": 2
+    },
+    {
+      "id": "light_frame",
+      "building": "yard",
+      "minutes": 60,
+      "inputs": {
+        "hull_plate": 4,
+        "steel": 5,
+        "arc_rods": 2
+      },
+      "output": "light_frame",
+      "qty": 1,
+      "unlock": 1
+    },
+    {
+      "id": "steel_beam",
+      "building": "yard",
+      "minutes": 15,
+      "inputs": {
+        "steel": 4,
+        "flux": 1,
+        "arc_rods": 1,
+        "biogas": 1
+      },
+      "output": "steel_beam",
+      "qty": 4
+    },
+    {
+      "id": "standard_kit",
+      "building": "yard",
+      "minutes": 30,
+      "inputs": {
+        "steel_plate": 3,
+        "glass": 4,
+        "valve_assembly": 2,
+        "polymer": 2
+      },
+      "output": "standard_kit",
+      "qty": 2
+    },
+    {
+      "id": "cargo_section",
+      "building": "prefab_plant",
+      "minutes": 30,
+      "inputs": {
+        "hull_plate": 3,
+        "hydraulic_actuator": 1,
+        "coating": 1
+      },
+      "output": "cargo_section",
+      "qty": 1
+    },
+    {
+      "id": "habitat_section",
+      "building": "prefab_plant",
+      "minutes": 60,
+      "inputs": {
+        "steel_beam": 4,
+        "glass": 4,
+        "shielding": 2,
+        "seals": 2
+      },
+      "output": "habitat_section",
+      "qty": 1
+    },
+    {
+      "id": "structural_frame",
+      "building": "prefab_plant",
+      "minutes": 30,
+      "inputs": {
+        "steel": 10,
+        "aluminium_ingot": 4
+      },
+      "output": "structural_frame",
+      "qty": 2
+    },
+    {
+      "id": "shielding",
+      "building": "prefab_plant",
+      "minutes": 30,
+      "inputs": {
+        "concrete": 4,
+        "iron_ore": 8
+      },
+      "output": "shielding",
+      "qty": 2
+    },
+    {
+      "id": "advanced_kit",
+      "building": "prefab_plant",
+      "minutes": 60,
+      "inputs": {
+        "structural_frame": 2,
+        "habitat_section": 1,
+        "solar_panel": 2,
+        "cargo_section": 1
+      },
+      "output": "advanced_kit",
+      "qty": 2
+    },
+    {
+      "id": "life_support_unit",
+      "building": "prefab_plant",
+      "minutes": 60,
+      "inputs": {
+        "filtration_unit": 2,
+        "pressure_vessel": 2,
+        "electric_motor": 1,
+        "insulation": 1,
+        "sensor": 1
+      },
+      "output": "life_support_unit",
+      "qty": 2
+    },
+    {
+      "id": "hull_section",
+      "building": "prefab_plant",
+      "minutes": 60,
+      "inputs": {
+        "structural_frame": 1,
+        "stainless_steel": 2,
+        "coating": 2,
+        "spider_silk": 2
+      },
+      "output": "hull_section",
+      "qty": 2
+    },
+    {
+      "id": "heavy_frame",
+      "building": "heavy_yard",
+      "minutes": 120,
+      "inputs": {
+        "structural_frame": 4,
+        "titanium_ingot": 4,
+        "life_support_unit": 1,
+        "coating": 2
+      },
+      "output": "heavy_frame",
+      "qty": 1,
+      "needs": {
+        "gravity": "Low"
+      }
+    },
+    {
+      "id": "reactor_shell",
+      "building": "heavy_yard",
+      "minutes": 60,
+      "inputs": {
+        "shielding": 4,
+        "stainless_steel": 2,
+        "concrete": 6,
+        "rad_shield": 1,
+        "heat_exchanger": 1
+      },
+      "output": "reactor_shell",
+      "qty": 1
+    },
+    {
+      "id": "pressure_dome",
+      "building": "heavy_yard",
+      "minutes": 60,
+      "inputs": {
+        "habitat_section": 1,
+        "structural_frame": 2,
+        "bio_resin": 1,
+        "glass": 6,
+        "medicine": 1
+      },
+      "output": "pressure_dome",
+      "qty": 1
+    },
+    {
+      "id": "drive_nacelle",
+      "building": "heavy_yard",
+      "minutes": 60,
+      "inputs": {
+        "hull_section": 1,
+        "titanium_ingot": 4,
+        "robot_arm": 1
+      },
+      "output": "drive_nacelle",
+      "qty": 2,
+      "unlock": 31
+    },
+    {
+      "id": "industrial_kit",
+      "building": "heavy_yard",
+      "minutes": 60,
+      "inputs": {
+        "precision_parts": 2,
+        "electrical_kit": 1,
+        "automation_controller": 1,
+        "pressure_dome": 1,
+        "turbine": 1
+      },
+      "output": "industrial_kit",
+      "qty": 1
+    },
+    {
+      "id": "elite_kit",
+      "building": "heavy_yard",
+      "minutes": 120,
+      "inputs": {
+        "exotic_alloy": 1,
+        "precision_parts": 2,
+        "quantum_core": 1,
+        "turbine": 1
+      },
+      "output": "elite_kit",
+      "qty": 1
+    },
+    {
+      "id": "jump_coil",
+      "building": "heavy_yard",
+      "minutes": 240,
+      "inputs": {
+        "quantum_core": 1,
+        "superconductor": 4,
+        "exotic_alloy": 2,
+        "navigation_computer": 1
+      },
+      "output": "jump_coil",
+      "qty": 1,
+      "needs": {
+        "gravity": "High"
+      }
+    }
+  ],
+  "research": {
+    "base_cost": 159,
+    "growth": 1.15,
+    "speed_per_level": 0.03,
+    "_queue": "One level researches at a time: level L takes hours_level_1 × hours_growth^(L−1).",
+    "hours_level_1": 2,
+    "hours_growth": 1.08,
+    "_relearn": "A level at or under the deepest its industry held before a reset (companies.research_peak) takes relearn_hours × its hours: a reset costs a rebuild, not the whole wait again.",
+    "relearn_hours": 0.5,
+    "tier_levels": [
+      0,
+      5,
+      15,
+      30,
+      50
+    ],
+    "_mix_slots": "A building type's mix opens one slot at each of these levels of its industry; Shards add more for good (shards.items.mix_slot).",
+    "mix_slot_levels": [
+      0,
+      5,
+      10,
+      30
+    ],
+    "_hq_gate": "Each HQ level opens hq_tiers_per_level more research tiers in every industry: HQ L researches up to the level before tier (L × hq_tiers_per_level + 1) opens. Past the last tier there is no cap. The company's highest HQ counts.",
+    "hq_tiers_per_level": 1,
+    "_hq_rings": "A base builds within so many hex rings of its HQ: HQ level => rings out it opens. Plans count the HQ's planned level; buildings already past the line keep running.",
+    "hq_rings": {
+      "1": 2,
+      "3": 3,
+      "5": 4,
+      "7": 5
+    },
+    "_rank": "Industries rank by level, deepest first; one buying a level ranks below any other already there. Its next level costs and takes its rank's factor × the data and hours: one focus is cheapest, and each further industry dearer.",
+    "rank_factors": [
+      1,
+      1.35,
+      2,
+      3.5
+    ],
+    "_rank_levels": "A further industry waits on the first: to buy a level at rank r, the deepest other industry must hold rank_levels[r−1]; past the list, the last holds. Levels already bought stay.",
+    "rank_levels": [
+      0,
+      5,
+      10
+    ],
+    "_advanced": "From each step's from_level, a level costs that material instead of research data: its research data cost over data_each, rounded up. Each counts as data_each research data toward company level, so the curve runs on through the switches. Each opens in science a few levels before it pays, and each step's inputs lean on different industries so research demand spreads.",
+    "advanced": [
+      {
+        "from_level": 13,
+        "material": "data_slate",
+        "data_each": 6
+      },
+      {
+        "from_level": 25,
+        "material": "data_matrix",
+        "data_each": 25
+      },
+      {
+        "from_level": 40,
+        "material": "data_vault",
+        "data_each": 72
+      }
+    ],
+    "company_level": {
+      "unit": 40,
+      "exponent": 0.5
+    },
+    "prestige": {
+      "per_worth": 1000,
+      "_gift": "Goods given (a galactic or guild project, a front delivery) score gift_x times their share of worth: 2.5 since 2026-11-18, 1 before, and gifts made before it were brought up to the same (migration rescore_past_gifts). At 1 a first survey (2 points for a scout's flight) was worth what a big company paid ₡13k of gifts for, so players explored for prestige and gave little; at 2.5 giving 1% of worth scores 25, and a Foreman's 200 Talent is 8% of worth given, not 20%. A first step: 5 was tried the same day and judged too much to start on. Surveys, missions and events keep the plain scale.",
+      "gift_x": 2.5,
+      "basis_days": 7,
+      "unit": 100,
+      "exponent": 0.5,
+      "_survey": "A system first charted or a planet first surveyed scores as if the company gave survey_share of its worth.",
+      "survey_share": 0.002
+    },
+    "_milestones": "Company level opens these; Shards open partitions, holdback and routes early (shards.items).",
+    "milestones": [
+      {
+        "id": "factions",
+        "level": 2,
+        "label": "Faction and Contracts"
+      },
+      {
+        "id": "partitions",
+        "level": 8,
+        "label": "Cargo partitions, one per base"
+      },
+      {
+        "id": "holdback",
+        "level": 10,
+        "label": "Holdback: loading leaves a set amount behind"
+      },
+      {
+        "id": "routes",
+        "level": 15,
+        "label": "Automated Shipping"
+      },
+      {
+        "id": "second_queue",
+        "level": 80,
+        "label": "Second research queue"
+      }
+    ]
+  },
+  "industries": [
+    {
+      "id": "extraction",
+      "name": "Extraction"
+    },
+    {
+      "id": "refining",
+      "name": "Refining"
+    },
+    {
+      "id": "chemicals",
+      "name": "Chemicals"
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture"
+    },
+    {
+      "id": "provisions",
+      "name": "Provisions"
+    },
+    {
+      "id": "fabrication",
+      "name": "Fabrication"
+    },
+    {
+      "id": "science",
+      "name": "Science"
+    },
+    {
+      "id": "construction",
+      "name": "Construction"
+    }
+  ],
+  "level_cost_growth": 1.25,
+  "amenity_speed": 0.1,
+  "hub": {
+    "free_t": 1000,
+    "rent_cents_per_t_day": 50
+  },
+  "unlocks": {
+    "water": 0,
+    "brine": 0,
+    "hydrogen": 1,
+    "iron_ore": 0,
+    "silica_sand": 0,
+    "sulphide_ore": 1,
+    "carbon_ore": 0,
+    "limestone": 0,
+    "tin_ore": 5,
+    "copper_ore": 6,
+    "phosphate_rock": 8,
+    "aluminium_ore": 10,
+    "nitrogen": 11,
+    "argon": 13,
+    "nickel_ore": 15,
+    "uranium_ore": 20,
+    "titanium_ore": 25,
+    "rare_earth_ore": 30,
+    "platinum_ore": 40,
+    "exotic_ore": 50,
+    "helium_3": 51,
+    "steel_plate": 1,
+    "glass": 2,
+    "flux": 0,
+    "iron_ingot": 0,
+    "steel": 0,
+    "tin_ingot": 6,
+    "copper_ingot": 7,
+    "bronze": 9,
+    "aluminium_ingot": 11,
+    "ceramic_powder": 13,
+    "silicon": 15,
+    "nickel_ingot": 18,
+    "stainless_steel": 22,
+    "titanium_ingot": 26,
+    "rare_earth_conc": 31,
+    "dense_alloy": 36,
+    "platinum": 43,
+    "exotic_alloy": 51,
+    "concrete": 0,
+    "polymer": 1,
+    "salt": 0,
+    "oxygen": 0,
+    "sulphur": 1,
+    "fertiliser": 0,
+    "fuel": 2,
+    "drilling_fluid": 4,
+    "biogas": 3,
+    "acid": 5,
+    "lubricant": 8,
+    "seals": 9,
+    "coating": 11,
+    "ammonia": 13,
+    "mining_charges": 26,
+    "coolant": 18,
+    "insulation": 22,
+    "rad_shield": 26,
+    "fuel_cell": 30,
+    "medicine": 36,
+    "catalyst": 44,
+    "fusion_fuel": 52,
+    "grain": 0,
+    "canola": 3,
+    "algae": 0,
+    "chicken_scratch": 4,
+    "oilseed": 5,
+    "latex": 7,
+    "fibre": 9,
+    "mycelium": 11,
+    "chickens": 13,
+    "cattle": 20,
+    "spider_silk": 15,
+    "enzymes": 25,
+    "cell_culture": 30,
+    "bio_resin": 40,
+    "bio_gel": 50,
+    "rations": 0,
+    "protein_paste": 0,
+    "ethanol": 1,
+    "canned_food": 7,
+    "field_rations": 8,
+    "feed": 11,
+    "meals": 15,
+    "spirits": 20,
+    "coffee": 20,
+    "stimulants": 30,
+    "gourmet_meals": 41,
+    "luxury_goods": 50,
+    "drill_bits": 0,
+    "work_tools": 0,
+    "hull_plate": 1,
+    "bearing_assembly": 0,
+    "valve_assembly": 0,
+    "arc_rods": 1,
+    "repair_kit": 1,
+    "polymer_housing": 5,
+    "pressure_vessel": 6,
+    "fuel_tank": 8,
+    "chemical_engine": 8,
+    "hydraulic_actuator": 10,
+    "drill_head": 11,
+    "textile": 12,
+    "electric_motor": 13,
+    "filtration_unit": 15,
+    "heavy_repair_kit": 26,
+    "magnet_assembly": 27,
+    "precision_parts": 24,
+    "heat_exchanger": 27,
+    "robot_arm": 30,
+    "turbine": 40,
+    "fusion_engine": 52,
+    "research_data": 0,
+    "copper_wire": 8,
+    "solar_panel": 9,
+    "circuit_board": 9,
+    "data_slate": 9,
+    "optical_lens": 14,
+    "comms_unit": 15,
+    "microchip": 17,
+    "sensor": 20,
+    "display_panel": 22,
+    "data_matrix": 21,
+    "autopilot": 16,
+    "navigation_computer": 30,
+    "battery": 32,
+    "superconductor": 32,
+    "automation_controller": 38,
+    "data_vault": 35,
+    "electrical_kit": 44,
+    "ion_engine": 33,
+    "quantum_core": 52,
+    "basic_kit": 0,
+    "light_frame": 1,
+    "steel_beam": 0,
+    "standard_kit": 5,
+    "shielding": 8,
+    "habitat_section": 10,
+    "structural_frame": 12,
+    "cargo_section": 13,
+    "advanced_kit": 15,
+    "hull_section": 23,
+    "life_support_unit": 23,
+    "heavy_frame": 27,
+    "reactor_shell": 30,
+    "drive_nacelle": 31,
+    "pressure_dome": 41,
+    "industrial_kit": 45,
+    "elite_kit": 53,
+    "jump_coil": 60
+  },
+  "neighbours": [
+    {
+      "to": [
+        "habitat_labourer",
+        "habitat_technician",
+        "habitat_engineer",
+        "habitat_scientist"
+      ],
+      "from": [
+        "generator",
+        "fission_plant",
+        "fusion_reactor",
+        "mine",
+        "pump",
+        "gas_collector",
+        "bore_mine",
+        "deep_mine",
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall",
+        "workshop",
+        "machine_shop",
+        "assembler",
+        "yard",
+        "prefab_plant",
+        "heavy_yard"
+      ],
+      "unlike": false,
+      "on": "beds",
+      "pct": -5,
+      "why": "Noise",
+      "by": {
+        "to": [
+          "habitat"
+        ],
+        "from": [
+          "extraction",
+          "refining",
+          "chemicals",
+          "fabrication",
+          "construction",
+          "generator"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "habitat_labourer",
+        "habitat_technician",
+        "habitat_engineer",
+        "habitat_scientist"
+      ],
+      "from": [
+        "farm",
+        "ranch",
+        "bioreactor",
+        "kitchen",
+        "galley",
+        "commissary"
+      ],
+      "unlike": false,
+      "on": "beds",
+      "pct": 5,
+      "why": "Fresh food",
+      "by": {
+        "to": [
+          "habitat"
+        ],
+        "from": [
+          "agriculture",
+          "provisions"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "mine",
+        "pump",
+        "gas_collector",
+        "bore_mine",
+        "deep_mine"
+      ],
+      "from": [
+        "warehouse"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": 2,
+      "why": "Short haul",
+      "by": {
+        "to": [
+          "extraction"
+        ],
+        "from": [
+          "warehouse"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "mine",
+        "pump",
+        "gas_collector",
+        "bore_mine",
+        "deep_mine",
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall",
+        "farm",
+        "ranch",
+        "bioreactor",
+        "kitchen",
+        "galley",
+        "commissary",
+        "workshop",
+        "machine_shop",
+        "assembler",
+        "lab",
+        "electronics_plant",
+        "clean_room",
+        "yard",
+        "prefab_plant",
+        "heavy_yard"
+      ],
+      "from": [
+        "hq"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": 2,
+      "why": "HQ support",
+      "by": {
+        "to": [
+          "production"
+        ],
+        "from": [
+          "hq"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "mine",
+        "pump",
+        "gas_collector",
+        "bore_mine",
+        "deep_mine",
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall",
+        "farm",
+        "ranch",
+        "bioreactor",
+        "kitchen",
+        "galley",
+        "commissary",
+        "workshop",
+        "machine_shop",
+        "assembler",
+        "lab",
+        "electronics_plant",
+        "clean_room",
+        "yard",
+        "prefab_plant",
+        "heavy_yard"
+      ],
+      "from": [
+        "mine",
+        "pump",
+        "gas_collector",
+        "bore_mine",
+        "deep_mine",
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall",
+        "farm",
+        "ranch",
+        "bioreactor",
+        "kitchen",
+        "galley",
+        "commissary",
+        "workshop",
+        "machine_shop",
+        "assembler",
+        "lab",
+        "electronics_plant",
+        "clean_room",
+        "yard",
+        "prefab_plant",
+        "heavy_yard"
+      ],
+      "unlike": true,
+      "on": "speed",
+      "pct": -2,
+      "why": "Mixed lines",
+      "by": {
+        "to": [
+          "production"
+        ],
+        "from": [
+          "production"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "farm",
+        "ranch",
+        "bioreactor"
+      ],
+      "from": [
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": -5,
+      "why": "Fumes",
+      "by": {
+        "to": [
+          "agriculture"
+        ],
+        "from": [
+          "refining",
+          "chemicals"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "kitchen",
+        "galley",
+        "commissary"
+      ],
+      "from": [
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": -5,
+      "why": "Fumes",
+      "by": {
+        "to": [
+          "provisions"
+        ],
+        "from": [
+          "refining",
+          "chemicals"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "warehouse"
+      ],
+      "from": [
+        "warehouse"
+      ],
+      "unlike": false,
+      "on": "storage",
+      "pct": 5,
+      "why": "Depot",
+      "by": {
+        "to": [
+          "warehouse"
+        ],
+        "from": [
+          "warehouse"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "warehouse"
+      ],
+      "from": [
+        "generator",
+        "fission_plant",
+        "fusion_reactor"
+      ],
+      "unlike": false,
+      "on": "storage",
+      "pct": -10,
+      "why": "Fire risk",
+      "by": {
+        "to": [
+          "warehouse"
+        ],
+        "from": [
+          "generator"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "generator",
+        "fission_plant",
+        "fusion_reactor"
+      ],
+      "from": [
+        "tile:ice"
+      ],
+      "unlike": false,
+      "on": "power",
+      "pct": 10,
+      "why": "Cooling",
+      "by": {
+        "to": [
+          "generator"
+        ],
+        "from": [
+          "tile:ice"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "warehouse"
+      ],
+      "from": [
+        "tile:ice"
+      ],
+      "unlike": false,
+      "on": "storage",
+      "pct": -10,
+      "why": "Damp",
+      "by": {
+        "to": [
+          "warehouse"
+        ],
+        "from": [
+          "tile:ice"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "farm"
+      ],
+      "from": [
+        "tile:ice"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": 10,
+      "why": "Irrigation",
+      "by": {
+        "to": [
+          "farm"
+        ],
+        "from": [
+          "tile:ice"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "mine",
+        "pump",
+        "gas_collector",
+        "bore_mine",
+        "deep_mine",
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall",
+        "farm",
+        "ranch",
+        "bioreactor",
+        "kitchen",
+        "galley",
+        "commissary",
+        "workshop",
+        "machine_shop",
+        "assembler",
+        "lab",
+        "electronics_plant",
+        "clean_room",
+        "yard",
+        "prefab_plant",
+        "heavy_yard"
+      ],
+      "from": [
+        "tile:rift"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": -20,
+      "why": "Rift",
+      "by": {
+        "to": [
+          "production"
+        ],
+        "from": [
+          "tile:rift"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "habitat_labourer",
+        "habitat_technician",
+        "habitat_engineer",
+        "habitat_scientist"
+      ],
+      "from": [
+        "tile:rift"
+      ],
+      "unlike": false,
+      "on": "beds",
+      "pct": -20,
+      "why": "Rift",
+      "by": {
+        "to": [
+          "habitat"
+        ],
+        "from": [
+          "tile:rift"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "warehouse"
+      ],
+      "from": [
+        "tile:rift"
+      ],
+      "unlike": false,
+      "on": "storage",
+      "pct": -20,
+      "why": "Rift",
+      "by": {
+        "to": [
+          "warehouse"
+        ],
+        "from": [
+          "tile:rift"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "generator",
+        "fission_plant",
+        "fusion_reactor"
+      ],
+      "from": [
+        "tile:rift"
+      ],
+      "unlike": false,
+      "on": "power",
+      "pct": -20,
+      "why": "Rift",
+      "by": {
+        "to": [
+          "generator"
+        ],
+        "from": [
+          "tile:rift"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "mine",
+        "pump",
+        "gas_collector",
+        "bore_mine",
+        "deep_mine",
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall",
+        "farm",
+        "ranch",
+        "bioreactor",
+        "kitchen",
+        "galley",
+        "commissary",
+        "workshop",
+        "machine_shop",
+        "assembler",
+        "lab",
+        "electronics_plant",
+        "clean_room",
+        "yard",
+        "prefab_plant",
+        "heavy_yard"
+      ],
+      "from": [
+        "on:fault"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": -10,
+      "why": "Fault",
+      "by": {
+        "to": [
+          "production"
+        ],
+        "from": [
+          "on:fault"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "habitat_labourer",
+        "habitat_technician",
+        "habitat_engineer",
+        "habitat_scientist"
+      ],
+      "from": [
+        "on:fault"
+      ],
+      "unlike": false,
+      "on": "beds",
+      "pct": -10,
+      "why": "Fault",
+      "by": {
+        "to": [
+          "habitat"
+        ],
+        "from": [
+          "on:fault"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "warehouse"
+      ],
+      "from": [
+        "on:fault"
+      ],
+      "unlike": false,
+      "on": "storage",
+      "pct": -10,
+      "why": "Fault",
+      "by": {
+        "to": [
+          "warehouse"
+        ],
+        "from": [
+          "on:fault"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "generator",
+        "fission_plant",
+        "fusion_reactor"
+      ],
+      "from": [
+        "on:fault"
+      ],
+      "unlike": false,
+      "on": "power",
+      "pct": -10,
+      "why": "Fault",
+      "by": {
+        "to": [
+          "generator"
+        ],
+        "from": [
+          "on:fault"
+        ],
+        "except": []
+      }
+    },
+    {
+      "to": [
+        "smelter",
+        "foundry",
+        "refinery",
+        "chem_plant",
+        "synthesis_plant",
+        "reactor_hall",
+        "farm",
+        "ranch",
+        "bioreactor",
+        "kitchen",
+        "galley",
+        "commissary",
+        "workshop",
+        "machine_shop",
+        "assembler",
+        "lab",
+        "electronics_plant",
+        "clean_room",
+        "yard",
+        "prefab_plant",
+        "heavy_yard"
+      ],
+      "from": [
+        "on:field"
+      ],
+      "unlike": false,
+      "on": "speed",
+      "pct": -10,
+      "why": "Field",
+      "by": {
+        "to": [
+          "production"
+        ],
+        "from": [
+          "on:field"
+        ],
+        "except": [
+          "extraction"
+        ]
+      }
+    }
+  ],
+  "company_unlocks": [
+    {
+      "level": 2,
+      "kind": "base",
+      "label": "Base Slot 3",
+      "slot": 3,
+      "item": "base_slot"
+    },
+    {
+      "level": 2,
+      "kind": "feature",
+      "label": "Faction and Contracts",
+      "id": "factions"
+    },
+    {
+      "level": 2,
+      "kind": "ship",
+      "label": "Ship Slot 3",
+      "slot": 3,
+      "item": "fleet_slot"
+    },
+    {
+      "level": 3,
+      "kind": "ship",
+      "label": "Ship Slot 4",
+      "slot": 4,
+      "item": "fleet_slot"
+    },
+    {
+      "level": 5,
+      "kind": "ship",
+      "label": "Ship Slot 5",
+      "slot": 5,
+      "item": "fleet_slot"
+    },
+    {
+      "level": 5,
+      "kind": "doctrine",
+      "label": "Doctrine Slot 1",
+      "slot": 1
+    },
+    {
+      "level": 8,
+      "kind": "base",
+      "label": "Base Slot 4",
+      "slot": 4,
+      "item": "base_slot"
+    },
+    {
+      "level": 8,
+      "kind": "feature",
+      "label": "Cargo partitions, one per base",
+      "id": "partitions",
+      "item": "partitions"
+    },
+    {
+      "level": 10,
+      "kind": "feature",
+      "label": "Holdback: loading leaves a set amount behind",
+      "id": "holdback",
+      "item": "holdback"
+    },
+    {
+      "level": 10,
+      "kind": "ship",
+      "label": "Ship Slot 6",
+      "slot": 6,
+      "item": "fleet_slot"
+    },
+    {
+      "level": 12,
+      "kind": "base",
+      "label": "Base Slot 5",
+      "slot": 5,
+      "item": "base_slot"
+    },
+    {
+      "level": 15,
+      "kind": "base",
+      "label": "Base Slot 6",
+      "slot": 6
+    },
+    {
+      "level": 15,
+      "kind": "feature",
+      "label": "Automated Shipping",
+      "id": "routes",
+      "item": "routes"
+    },
+    {
+      "level": 20,
+      "kind": "base",
+      "label": "Base Slot 7",
+      "slot": 7
+    },
+    {
+      "level": 20,
+      "kind": "ship",
+      "label": "Ship Slot 7",
+      "slot": 7,
+      "item": "fleet_slot"
+    },
+    {
+      "level": 25,
+      "kind": "base",
+      "label": "Base Slot 8",
+      "slot": 8
+    },
+    {
+      "level": 25,
+      "kind": "shipping",
+      "label": "Automated Shipping: 2 ships, 2 stops, 40 LY"
+    },
+    {
+      "level": 30,
+      "kind": "base",
+      "label": "Base Slot 9",
+      "slot": 9
+    },
+    {
+      "level": 30,
+      "kind": "ship",
+      "label": "Ship Slot 8",
+      "slot": 8
+    },
+    {
+      "level": 35,
+      "kind": "base",
+      "label": "Base Slot 10",
+      "slot": 10
+    },
+    {
+      "level": 35,
+      "kind": "doctrine",
+      "label": "Doctrine Slot 2",
+      "slot": 2
+    },
+    {
+      "level": 40,
+      "kind": "ship",
+      "label": "Ship Slot 9",
+      "slot": 9
+    },
+    {
+      "level": 40,
+      "kind": "shipping",
+      "label": "Automated Shipping: 3 ships, 3 stops, 70 LY"
+    },
+    {
+      "level": 45,
+      "kind": "base",
+      "label": "Base Slot 11",
+      "slot": 11
+    },
+    {
+      "level": 50,
+      "kind": "ship",
+      "label": "Ship Slot 10",
+      "slot": 10
+    },
+    {
+      "level": 55,
+      "kind": "base",
+      "label": "Base Slot 12",
+      "slot": 12
+    },
+    {
+      "level": 60,
+      "kind": "ship",
+      "label": "Ship Slot 11",
+      "slot": 11
+    },
+    {
+      "level": 60,
+      "kind": "shipping",
+      "label": "Automated Shipping: 4 ships, 3 stops, 100 LY"
+    },
+    {
+      "level": 65,
+      "kind": "base",
+      "label": "Base Slot 13",
+      "slot": 13
+    },
+    {
+      "level": 70,
+      "kind": "ship",
+      "label": "Ship Slot 12",
+      "slot": 12
+    },
+    {
+      "level": 75,
+      "kind": "base",
+      "label": "Base Slot 14",
+      "slot": 14
+    },
+    {
+      "level": 80,
+      "kind": "feature",
+      "label": "Second research queue",
+      "id": "second_queue"
+    },
+    {
+      "level": 80,
+      "kind": "ship",
+      "label": "Ship Slot 13",
+      "slot": 13
+    },
+    {
+      "level": 80,
+      "kind": "shipping",
+      "label": "Automated Shipping: 5 ships, 3 stops, 140 LY"
+    },
+    {
+      "level": 85,
+      "kind": "base",
+      "label": "Base Slot 15",
+      "slot": 15
+    },
+    {
+      "level": 90,
+      "kind": "ship",
+      "label": "Ship Slot 14",
+      "slot": 14
+    },
+    {
+      "level": 95,
+      "kind": "base",
+      "label": "Base Slot 16",
+      "slot": 16
+    },
+    {
+      "level": 100,
+      "kind": "ship",
+      "label": "Ship Slot 15",
+      "slot": 15
+    },
+    {
+      "level": 105,
+      "kind": "base",
+      "label": "Base Slot 17",
+      "slot": 17
+    },
+    {
+      "level": 110,
+      "kind": "ship",
+      "label": "Ship Slot 16",
+      "slot": 16
+    },
+    {
+      "level": 115,
+      "kind": "base",
+      "label": "Base Slot 18",
+      "slot": 18
+    },
+    {
+      "level": 120,
+      "kind": "ship",
+      "label": "Ship Slot 17",
+      "slot": 17
+    },
+    {
+      "level": 125,
+      "kind": "base",
+      "label": "Base Slot 19",
+      "slot": 19
+    },
+    {
+      "level": 130,
+      "kind": "ship",
+      "label": "Ship Slot 18",
+      "slot": 18
+    },
+    {
+      "level": 135,
+      "kind": "base",
+      "label": "Base Slot 20",
+      "slot": 20
+    },
+    {
+      "level": 140,
+      "kind": "ship",
+      "label": "Ship Slot 19",
+      "slot": 19
+    },
+    {
+      "level": 150,
+      "kind": "ship",
+      "label": "Ship Slot 20",
+      "slot": 20
+    },
+    {
+      "level": 155,
+      "kind": "base",
+      "label": "Base Slot 21",
+      "slot": 21
+    },
+    {
+      "level": 160,
+      "kind": "ship",
+      "label": "Ship Slot 21",
+      "slot": 21
+    },
+    {
+      "level": 170,
+      "kind": "ship",
+      "label": "Ship Slot 22",
+      "slot": 22
+    },
+    {
+      "level": 175,
+      "kind": "base",
+      "label": "Base Slot 22",
+      "slot": 22
+    },
+    {
+      "level": 180,
+      "kind": "ship",
+      "label": "Ship Slot 23",
+      "slot": 23
+    },
+    {
+      "level": 190,
+      "kind": "ship",
+      "label": "Ship Slot 24",
+      "slot": 24
+    },
+    {
+      "level": 195,
+      "kind": "base",
+      "label": "Base Slot 23",
+      "slot": 23
+    },
+    {
+      "level": 200,
+      "kind": "ship",
+      "label": "Ship Slot 25",
+      "slot": 25
+    }
+  ],
+  "rules": {
+    "ships": {
+      "frames": {
+        "light_frame": 1500,
+        "heavy_frame": 15000
+      },
+      "step_t": 100,
+      "per_t": {
+        "light_frame": {
+          "light_frame": 500,
+          "hull_plate": 50
+        },
+        "heavy_frame": {
+          "heavy_frame": 5000,
+          "hull_plate": 100,
+          "cargo_section": 500,
+          "hull_section": 1000,
+          "rad_shield": 1000
+        }
+      },
+      "fittings": {
+        "autopilot": 1
+      },
+      "flight": {
+        "ref_min_per_ly": 4.12,
+        "ref_t_per_engine": 114,
+        "speed_exponent": 0.46,
+        "min_per_ly_floor": 0.74,
+        "tank_t": 40,
+        "spool_min": {
+          "light_frame": 3.15,
+          "heavy_frame": 15.75
+        }
+      },
+      "engines": {
+        "chemical_engine": {
+          "fuel": "fuel",
+          "thrust": 0.9,
+          "cargo_drag": 1.15,
+          "burn_t_ly": 0.0035,
+          "burn_engine_ly": 0.05,
+          "per_tank": 200
+        },
+        "ion_engine": {
+          "fuel": "argon",
+          "thrust": 1.25,
+          "burn_t_ly": 0.0007,
+          "burn_engine_ly": 0.01,
+          "per_tank": 42
+        },
+        "fusion_engine": {
+          "fuel": "fusion_fuel",
+          "thrust": 2.8,
+          "burn_t_ly": 0.000033,
+          "burn_engine_ly": 0.0004,
+          "per_tank": 2
+        }
+      },
+      "engines_max": {
+        "light_frame": 25,
+        "heavy_frame": 165
+      },
+      "tanks_max": {
+        "light_frame": 6,
+        "heavy_frame": 40
+      },
+      "t_per_engine": {
+        "light_frame": 114,
+        "heavy_frame": 228
+      },
+      "t_per_tank": 500,
+      "wear_per_ly": 0.0015,
+      "wear_slow_band": 30,
+      "wear_slow_max": 0.35,
+      "limp_slow": 3,
+      "dry_limp_wear": 2,
+      "repair_kits": {
+        "light_frame": {
+          "repair_kit": 1
+        },
+        "heavy_frame": {
+          "heavy_repair_kit": 1,
+          "repair_kit": 2
+        }
+      },
+      "repair_kits_per_ly_kt": 0.072,
+      "repair_fatigue": 0.1,
+      "retire_below": 50,
+      "scrap_share": 0.35,
+      "fleet_start": 2,
+      "fleet_levels": [
+        2,
+        3,
+        5
+      ],
+      "fleet_every": 10,
+      "fleet_max": 25
+    },
+    "shipping": {
+      "rungs": [
+        {
+          "level": 15,
+          "ships": 1,
+          "stops": 1,
+          "ly": 20
+        },
+        {
+          "level": 25,
+          "ships": 2,
+          "stops": 2,
+          "ly": 40
+        },
+        {
+          "level": 40,
+          "ships": 3,
+          "stops": 3,
+          "ly": 70
+        },
+        {
+          "level": 60,
+          "ships": 4,
+          "stops": 3,
+          "ly": 100
+        },
+        {
+          "level": 80,
+          "ships": 5,
+          "stops": 3,
+          "ly": 140
+        }
+      ],
+      "lines_per_stop": 6
+    },
+    "shards": {
+      "currency": "cad",
+      "packs": [
+        {
+          "id": "shards_500",
+          "shards": 500,
+          "cents": 999
+        },
+        {
+          "id": "shards_1500",
+          "shards": 1500,
+          "cents": 2499,
+          "backer": true
+        },
+        {
+          "id": "shards_4000",
+          "shards": 4000,
+          "cents": 4999,
+          "backer": true
+        }
+      ],
+      "daily": 10,
+      "daily_backer": 20,
+      "items": {
+        "base_slot": {
+          "shards": 200,
+          "max": 2,
+          "to": 5
+        },
+        "fleet_slot": {
+          "shards": 125,
+          "max": 2,
+          "to": 7
+        },
+        "partitions": {
+          "shards": 100,
+          "max": 1
+        },
+        "holdback": {
+          "shards": 150,
+          "max": 1
+        },
+        "routes": {
+          "shards": 300,
+          "max": 1
+        },
+        "route_stop": {
+          "shards": 100,
+          "max": 1,
+          "to": 3
+        },
+        "route_range": {
+          "shards": 150,
+          "max": 1,
+          "to": 70
+        },
+        "mix_slot": {
+          "shards": 70,
+          "max": 3
+        },
+        "shelf_slot": {
+          "shards": 200,
+          "growth": 2,
+          "max": 2
+        }
+      },
+      "design_shards": 75,
+      "designs": [
+        {
+          "id": "shrike",
+          "name": "Shrike",
+          "frame": "light_frame"
+        },
+        {
+          "id": "kestrel",
+          "name": "Kestrel",
+          "frame": "light_frame"
+        },
+        {
+          "id": "sandpiper",
+          "name": "Sandpiper",
+          "frame": "light_frame"
+        },
+        {
+          "id": "swift",
+          "name": "Swift",
+          "frame": "light_frame"
+        },
+        {
+          "id": "wren",
+          "name": "Wren",
+          "frame": "light_frame"
+        },
+        {
+          "id": "merlin",
+          "name": "Merlin",
+          "frame": "light_frame"
+        },
+        {
+          "id": "albatross",
+          "name": "Albatross",
+          "frame": "heavy_frame"
+        },
+        {
+          "id": "pelican",
+          "name": "Pelican",
+          "frame": "heavy_frame"
+        },
+        {
+          "id": "condor",
+          "name": "Condor",
+          "frame": "heavy_frame"
+        },
+        {
+          "id": "crane",
+          "name": "Crane",
+          "frame": "heavy_frame"
+        },
+        {
+          "id": "stork",
+          "name": "Stork",
+          "frame": "heavy_frame"
+        },
+        {
+          "id": "cormorant",
+          "name": "Cormorant",
+          "frame": "heavy_frame"
+        },
+        {
+          "id": "vulture",
+          "name": "Vulture",
+          "frame": "heavy_frame"
+        },
+        {
+          "id": "heron",
+          "name": "Heron",
+          "frame": "heavy_frame"
+        }
+      ],
+      "rename_shards": 100,
+      "system_shards": 1000,
+      "system_days": 7,
+      "research_reset_shards": 50,
+      "research_boost": {
+        "speed": 1.5,
+        "shards_per_hour": 4,
+        "min": 40,
+        "max": 200
+      },
+      "overdrive": {
+        "speed": 2,
+        "shards_per_hour": 6,
+        "min": 5,
+        "max": 60
+      },
+      "crest_shards": 75,
+      "tile_shards": 40
+    },
+    "referral": {
+      "shards": 150,
+      "credits_cents": 1000000,
+      "cap": 10
+    },
+    "tenancy": {
+      "hub_free_t": 1000,
+      "rent_cents_per_t_day": 50,
+      "vacation_every_days": 7,
+      "pause_min_hours": 12,
+      "reset_every_days": 0
+    },
+    "price_flag": 0.1,
+    "fee": 0.02,
+    "alerts": {
+      "max": 10,
+      "days": 7
+    },
+    "listings_max": 5,
+    "kit_wear": {
+      "bands": {
+        "temperature": {
+          "Hot": 25,
+          "Cryogenic": 25
+        },
+        "atmosphere": {
+          "Toxic": 25
+        },
+        "gravity": {
+          "High": 15
+        }
+      },
+      "cap": 50
+    },
+    "labour": {
+      "crew": 42,
+      "span": 6,
+      "owner_span": 12,
+      "owner_leaders": 6,
+      "strain_cap": 100,
+      "rank_strain": 5,
+      "industry_strain": 2,
+      "hire_talent": 200,
+      "hire_growth": 2,
+      "ranks": [
+        "Foreman",
+        "Manager",
+        "Director",
+        "Vice President",
+        "President",
+        "Chair"
+      ],
+      "currency": "Talent"
+    },
+    "conditions": {
+      "gravity": [
+        "Low",
+        "Normal",
+        "High"
+      ],
+      "atmosphere": [
+        "None",
+        "Thin",
+        "Breathable",
+        "Toxic"
+      ],
+      "temperature": [
+        "Cryogenic",
+        "Temperate",
+        "Hot"
+      ]
+    },
+    "head_start": {
+      "days": 10,
+      "speed": 4.2
+    },
+    "doctrines": {
+      "slot_levels": [
+        5,
+        35
+      ],
+      "lock_hours": 24,
+      "exclusive": [
+        [
+          "loyalist",
+          "independent"
+        ]
+      ],
+      "list": [
+        {
+          "id": "lean",
+          "name": "Lean",
+          "up": {
+            "appetite": -25
+          },
+          "down": {
+            "speed": -5
+          }
+        },
+        {
+          "id": "overdrive",
+          "name": "Overdrive",
+          "up": {
+            "speed": 10
+          },
+          "down": {
+            "appetite": 45
+          }
+        },
+        {
+          "id": "haulers",
+          "name": "Haulers",
+          "up": {
+            "ship_speed": 15
+          },
+          "down": {
+            "wear": 30
+          }
+        },
+        {
+          "id": "merchant",
+          "name": "Merchant",
+          "up": {
+            "fee": -1
+          },
+          "down": {
+            "speed": -2
+          }
+        },
+        {
+          "id": "scholar",
+          "name": "Scholar",
+          "up": {
+            "research": 50
+          },
+          "down": {
+            "speed": -2
+          }
+        },
+        {
+          "id": "stockpile",
+          "name": "Stockpile",
+          "up": {
+            "storage": 50
+          },
+          "down": {
+            "speed": -2
+          }
+        },
+        {
+          "id": "mercenary",
+          "name": "Mercenary",
+          "up": {
+            "mission_pay": 25,
+            "missions": 1
+          },
+          "down": {
+            "ship_speed": -25
+          }
+        },
+        {
+          "id": "loyalist",
+          "name": "Loyalist",
+          "up": {
+            "vote": 50,
+            "levy_own": -50
+          },
+          "down": {
+            "levy_away": 50
+          },
+          "locks": "stays"
+        },
+        {
+          "id": "independent",
+          "name": "Independent",
+          "up": {
+            "levy": -100
+          },
+          "down": [],
+          "locks": "unaligned"
+        }
+      ],
+      "fee_floor": 0.01
+    },
+    "factions": {
+      "list": [
+        {
+          "id": "concord",
+          "name": "Concord",
+          "glyph": "circle",
+          "motto": "Order keeps the lanes open"
+        },
+        {
+          "id": "syndicate",
+          "name": "Syndicate",
+          "glyph": "triangle",
+          "motto": "Every lane has a price"
+        },
+        {
+          "id": "reach",
+          "name": "Free Reach",
+          "glyph": "square",
+          "motto": "The rim belongs to whoever holds it"
+        }
+      ],
+      "levy_rates": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "member_levy": 0.5,
+      "burn_share": 0.5,
+      "subsidy_pct": 5,
+      "switch_lock_days": 7,
+      "weight_days": 7,
+      "council": 5,
+      "front_end_pct": 50,
+      "front_size_cap": {
+        "attack": 20,
+        "defend": 40
+      },
+      "front_levy_bonus": 2.5,
+      "front_defend_bonus": 10,
+      "front_basket": [
+        "fuel",
+        "rations",
+        "field_rations",
+        "steel_plate",
+        "hull_plate",
+        "repair_kit",
+        "circuit_board",
+        "shielding"
+      ]
+    },
+    "contracts": {
+      "board_days": [
+        1,
+        3,
+        7
+      ],
+      "standing_days": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "max_fills": 10,
+      "finish_hours": [
+        6,
+        12,
+        24,
+        48,
+        72
+      ],
+      "deposit_pcts": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ],
+      "deposit_default": {
+        "haul": 25,
+        "buy": 10,
+        "sell": 0
+      },
+      "fee_suggest_x": 2,
+      "fee_cap_x": 5,
+      "max_taken": 30,
+      "trust_days": 60,
+      "grades": [
+        {
+          "grade": "A",
+          "kept_pct": 98,
+          "deals": 20
+        },
+        {
+          "grade": "B",
+          "kept_pct": 95,
+          "deals": 5
+        },
+        {
+          "grade": "C",
+          "kept_pct": 90,
+          "deals": 3
+        },
+        {
+          "grade": "D",
+          "kept_pct": 75,
+          "deals": 3
+        },
+        {
+          "grade": "F",
+          "kept_pct": 0,
+          "deals": 3
+        }
+      ],
+      "day_hours": 24
+    },
+    "events": {
+      "every_days": 10,
+      "length_days": 4,
+      "notice_hours": 24,
+      "kinds": [
+        "drive",
+        "requisition",
+        "comet"
+      ],
+      "drive": {
+        "stretch": 1.4,
+        "bonus_pct": 5,
+        "bonus_days": 7,
+        "top_days": 14
+      },
+      "requisition": {
+        "price": 1.5,
+        "treasury_share": 0.1
+      },
+      "comet": {
+        "min": 5,
+        "prestige_share": 0.01
+      }
+    },
+    "elections": {
+      "terms": [
+        14,
+        30,
+        60
+      ],
+      "stand_days": 7,
+      "vote_hours": 24
+    },
+    "medals": {
+      "hands": [
+        3,
+        2,
+        1
+      ]
+    },
+    "stashes": {
+      "per_day": 4,
+      "value_cents": 500000,
+      "hidden_hours": 48
+    },
+    "blueprints": {
+      "pool": [
+        "silicon",
+        "titanium_ingot",
+        "bronze",
+        "steel",
+        "standard_kit",
+        "steel_beam",
+        "hull_section",
+        "life_support_unit",
+        "rad_shield",
+        "mining_charges",
+        "coolant",
+        "concrete",
+        "canned_food",
+        "field_rations",
+        "meals",
+        "protein_paste",
+        "data_slate",
+        "research_data",
+        "sensor",
+        "circuit_board",
+        "heat_exchanger",
+        "textile",
+        "drill_head",
+        "bearing_assembly",
+        "fibre",
+        "enzymes",
+        "cattle",
+        "grain",
+        "iron_ore",
+        "water",
+        "hydrogen"
+      ],
+      "pieces": 3,
+      "net_cap": 0.1,
+      "floors": [
+        -0.1,
+        -0.067,
+        -0.033,
+        0,
+        0.033,
+        0.067,
+        0.1
+      ]
+    },
+    "projects": {
+      "growth": 1.5,
+      "roll_call": [
+        [
+          0.5,
+          0.01
+        ],
+        [
+          0.75,
+          0.02
+        ],
+        [
+          1,
+          0.03
+        ]
+      ],
+      "hq_speed_pct": 5,
+      "hq_near_pct": 2,
+      "hq_reach_jumps": 2,
+      "hq_power_pct": 10,
+      "hq_power_jumps": 3,
+      "guild_front_prestige_pct": 10,
+      "gate_move_days": 14,
+      "hq_move_days": 8,
+      "core_gap_ly": 10,
+      "found_cents": 2000000,
+      "kinds": {
+        "long_distance_survey": {
+          "scope": "galactic",
+          "name": "Long distance survey",
+          "effect": "One new system on the outer rim per level",
+          "description": "Everyone chips in to push the map outward: each level finds one new system past the rim, beside the faction holding the fewest systems. The company that gained the most prestige on the level names it.",
+          "materials": [
+            "steel",
+            "glass",
+            "copper_wire",
+            "circuit_board",
+            "hull_plate"
+          ]
+        },
+        "relay_beacon": {
+          "scope": "guild",
+          "name": "Relay beacon",
+          "effect": "+2% ship speed per level on trips to or from a system your guild controls",
+          "description": "One per guild. Each level makes members' ships 2% faster on any trip that starts or ends in a system your guild controls. It slips a level every 60 days divided by its level unless a new level is built: 30 days at level 2, 6 at level 10.",
+          "materials": [
+            "steel_beam",
+            "standard_kit",
+            "field_rations",
+            "copper_wire",
+            "circuit_board",
+            "optical_lens",
+            "solar_panel",
+            "comms_unit",
+            "sensor",
+            "autopilot",
+            "magnet_assembly",
+            "navigation_computer",
+            "superconductor",
+            "battery",
+            "quantum_core"
+          ]
+        },
+        "jump_gate": {
+          "scope": "guild",
+          "name": "Jump gate",
+          "effect": "A 1 LY crossing between two systems your guild controls. By level: ships up to 1,500, 5,000, then 15,000 t, and ends up to 20, 40, then 70 LY apart",
+          "description": "Joins two systems your guild controls, both 10 LY or more from the core, with a 1 LY crossing for members' ships. Each level lets bigger ships through: 1,500 t, 5,000 t, then 15,000 t. A new gate reaches 20 LY along the lanes; levels 2 and 3 let officers move its far end out to 40, then 70 LY, once every 14 days. Burns jump coils every day: 1, 2, then 4 by level. Needs a guild research total of 100.",
+          "materials": [
+            "jump_coil",
+            "superconductor",
+            "navigation_computer",
+            "reactor_shell",
+            "quantum_core",
+            "exotic_alloy",
+            "elite_kit"
+          ]
+        },
+        "depot": {
+          "scope": "guild",
+          "name": "Guild depot",
+          "effect": "Opens the guild market: 2 shelves for every member, then 1 more each a level. Every member also gets rent-free Hub storage: 1,000 t, then 200 t a level.",
+          "description": "One per guild, at your HQ. Members shelve goods for guildmates at their own prices, and guildmates buy them in one tap. Unpaid upkeep shuts the shelf until it's paid.",
+          "materials": [
+            "repair_kit",
+            "work_tools",
+            "field_rations",
+            "steel_beam",
+            "canned_food",
+            "fibre",
+            "structural_frame",
+            "electric_motor",
+            "seals",
+            "hull_section",
+            "precision_parts",
+            "meals",
+            "insulation",
+            "pressure_dome",
+            "robot_arm",
+            "gourmet_meals",
+            "bio_resin",
+            "elite_kit",
+            "turbine",
+            "luxury_goods",
+            "fusion_fuel"
+          ]
+        }
+      }
+    }
+  },
+  "holiday": {
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": "2027-01-02T00:00:00Z"
+  }
+}

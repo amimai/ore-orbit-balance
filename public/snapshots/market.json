@@ -1,0 +1,759 @@
+{
+  "data": {
+    "iron_ore": {
+      "ask_cents": 520,
+      "bid_cents": null,
+      "avg_cents": 520
+    },
+    "carbon_ore": {
+      "ask_cents": 580,
+      "bid_cents": 410,
+      "avg_cents": 572
+    },
+    "water": {
+      "ask_cents": 230,
+      "bid_cents": 190,
+      "avg_cents": 232
+    },
+    "brine": {
+      "ask_cents": 460,
+      "bid_cents": 360,
+      "avg_cents": 463
+    },
+    "silica_sand": {
+      "ask_cents": 620,
+      "bid_cents": null,
+      "avg_cents": 588
+    },
+    "limestone": {
+      "ask_cents": 490,
+      "bid_cents": 440,
+      "avg_cents": 500
+    },
+    "sulphide_ore": {
+      "ask_cents": 590,
+      "bid_cents": 420,
+      "avg_cents": 581
+    },
+    "hydrogen": {
+      "ask_cents": 970,
+      "bid_cents": 690,
+      "avg_cents": 957
+    },
+    "copper_ore": {
+      "ask_cents": 570,
+      "bid_cents": null,
+      "avg_cents": 667
+    },
+    "aluminium_ore": {
+      "ask_cents": 820,
+      "bid_cents": null,
+      "avg_cents": 991
+    },
+    "nitrogen": {
+      "ask_cents": 750,
+      "bid_cents": null,
+      "avg_cents": 1277
+    },
+    "phosphate_rock": {
+      "ask_cents": 730,
+      "bid_cents": null,
+      "avg_cents": 750
+    },
+    "tin_ore": {
+      "ask_cents": 590,
+      "bid_cents": null,
+      "avg_cents": 748
+    },
+    "argon": {
+      "ask_cents": 3060,
+      "bid_cents": null,
+      "avg_cents": 2122
+    },
+    "titanium_ore": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 2260
+    },
+    "nickel_ore": {
+      "ask_cents": 6000,
+      "bid_cents": null,
+      "avg_cents": 6300
+    },
+    "uranium_ore": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 6300
+    },
+    "rare_earth_ore": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 8900
+    },
+    "platinum_ore": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 17700
+    },
+    "exotic_ore": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 58000
+    },
+    "helium_3": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 56000
+    },
+    "iron_ingot": {
+      "ask_cents": 1940,
+      "bid_cents": null,
+      "avg_cents": 2128
+    },
+    "steel": {
+      "ask_cents": 5500,
+      "bid_cents": null,
+      "avg_cents": 5491
+    },
+    "glass": {
+      "ask_cents": 2260,
+      "bid_cents": 1480,
+      "avg_cents": 2176
+    },
+    "flux": {
+      "ask_cents": 2160,
+      "bid_cents": 1820,
+      "avg_cents": 2165
+    },
+    "steel_plate": {
+      "ask_cents": 9000,
+      "bid_cents": 6600,
+      "avg_cents": 8934
+    },
+    "copper_ingot": {
+      "ask_cents": 3600,
+      "bid_cents": null,
+      "avg_cents": 3271
+    },
+    "aluminium_ingot": {
+      "ask_cents": 5900,
+      "bid_cents": null,
+      "avg_cents": 5155
+    },
+    "tin_ingot": {
+      "ask_cents": 4000,
+      "bid_cents": null,
+      "avg_cents": 3472
+    },
+    "bronze": {
+      "ask_cents": 7000,
+      "bid_cents": null,
+      "avg_cents": 6200
+    },
+    "ceramic_powder": {
+      "ask_cents": 3480,
+      "bid_cents": null,
+      "avg_cents": 2549
+    },
+    "titanium_ingot": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 11700
+    },
+    "silicon": {
+      "ask_cents": 9800,
+      "bid_cents": null,
+      "avg_cents": 9078
+    },
+    "nickel_ingot": {
+      "ask_cents": 25000,
+      "bid_cents": null,
+      "avg_cents": 23300
+    },
+    "stainless_steel": {
+      "ask_cents": 17000,
+      "bid_cents": null,
+      "avg_cents": 16700
+    },
+    "rare_earth_conc": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 69500
+    },
+    "dense_alloy": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 79000
+    },
+    "platinum": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 73500
+    },
+    "exotic_alloy": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 645000
+    },
+    "fuel": {
+      "ask_cents": 1740,
+      "bid_cents": 1260,
+      "avg_cents": 1645
+    },
+    "fertiliser": {
+      "ask_cents": 2840,
+      "bid_cents": 2100,
+      "avg_cents": 2836
+    },
+    "oxygen": {
+      "ask_cents": 1320,
+      "bid_cents": null,
+      "avg_cents": 1223
+    },
+    "sulphur": {
+      "ask_cents": 2300,
+      "bid_cents": 1680,
+      "avg_cents": 2279
+    },
+    "salt": {
+      "ask_cents": 1060,
+      "bid_cents": 750,
+      "avg_cents": 1005
+    },
+    "polymer": {
+      "ask_cents": 2740,
+      "bid_cents": 2400,
+      "avg_cents": 2961
+    },
+    "concrete": {
+      "ask_cents": 1680,
+      "bid_cents": 1240,
+      "avg_cents": 1694
+    },
+    "biogas": {
+      "ask_cents": 290,
+      "bid_cents": 240,
+      "avg_cents": 293
+    },
+    "drilling_fluid": {
+      "ask_cents": 2040,
+      "bid_cents": 1840,
+      "avg_cents": 2167
+    },
+    "acid": {
+      "ask_cents": 1740,
+      "bid_cents": null,
+      "avg_cents": 2232
+    },
+    "ammonia": {
+      "ask_cents": 5500,
+      "bid_cents": null,
+      "avg_cents": 3680
+    },
+    "lubricant": {
+      "ask_cents": 8400,
+      "bid_cents": null,
+      "avg_cents": 5794
+    },
+    "seals": {
+      "ask_cents": 9800,
+      "bid_cents": null,
+      "avg_cents": 6555
+    },
+    "coating": {
+      "ask_cents": 12500,
+      "bid_cents": null,
+      "avg_cents": 8700
+    },
+    "coolant": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 8300
+    },
+    "mining_charges": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 10500
+    },
+    "insulation": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 9700
+    },
+    "rad_shield": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 93500
+    },
+    "medicine": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 57500
+    },
+    "catalyst": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 66000
+    },
+    "fuel_cell": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 57500
+    },
+    "fusion_fuel": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 463000
+    },
+    "grain": {
+      "ask_cents": 1700,
+      "bid_cents": 1280,
+      "avg_cents": 1692
+    },
+    "algae": {
+      "ask_cents": 2060,
+      "bid_cents": 1700,
+      "avg_cents": 2026
+    },
+    "canola": {
+      "ask_cents": 1880,
+      "bid_cents": 1340,
+      "avg_cents": 1874
+    },
+    "chicken_scratch": {
+      "ask_cents": 10000,
+      "bid_cents": null,
+      "avg_cents": 9994
+    },
+    "oilseed": {
+      "ask_cents": 1120,
+      "bid_cents": null,
+      "avg_cents": 2465
+    },
+    "fibre": {
+      "ask_cents": 1600,
+      "bid_cents": null,
+      "avg_cents": 2468
+    },
+    "mycelium": {
+      "ask_cents": 2700,
+      "bid_cents": null,
+      "avg_cents": 2971
+    },
+    "chickens": {
+      "ask_cents": 5400,
+      "bid_cents": null,
+      "avg_cents": 5400
+    },
+    "eggs": {
+      "ask_cents": 100000,
+      "bid_cents": 100000,
+      "avg_cents": 100000
+    },
+    "latex": {
+      "ask_cents": 1800,
+      "bid_cents": null,
+      "avg_cents": 2498
+    },
+    "cattle": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 21500
+    },
+    "enzymes": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 22900
+    },
+    "spider_silk": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 12000
+    },
+    "cell_culture": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 58500
+    },
+    "bio_resin": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 96500
+    },
+    "bio_gel": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 380000
+    },
+    "rations": {
+      "ask_cents": 2020,
+      "bid_cents": 1700,
+      "avg_cents": 2019
+    },
+    "protein_paste": {
+      "ask_cents": 3220,
+      "bid_cents": 2720,
+      "avg_cents": 3223
+    },
+    "feed": {
+      "ask_cents": 5500,
+      "bid_cents": null,
+      "avg_cents": 3390
+    },
+    "ethanol": {
+      "ask_cents": 3200,
+      "bid_cents": 2320,
+      "avg_cents": 3186
+    },
+    "canned_food": {
+      "ask_cents": 3580,
+      "bid_cents": null,
+      "avg_cents": 3949
+    },
+    "field_rations": {
+      "ask_cents": 15400,
+      "bid_cents": null,
+      "avg_cents": 9538
+    },
+    "meals": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 9400
+    },
+    "spirits": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 16700
+    },
+    "coffee": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 8000
+    },
+    "stimulants": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 16100
+    },
+    "gourmet_meals": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 61500
+    },
+    "luxury_goods": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 361000
+    },
+    "drill_bits": {
+      "ask_cents": 4760,
+      "bid_cents": 3980,
+      "avg_cents": 4587
+    },
+    "work_tools": {
+      "ask_cents": 10800,
+      "bid_cents": 7300,
+      "avg_cents": 10632
+    },
+    "bearing_assembly": {
+      "ask_cents": 7000,
+      "bid_cents": 5500,
+      "avg_cents": 6916
+    },
+    "valve_assembly": {
+      "ask_cents": 4380,
+      "bid_cents": 3440,
+      "avg_cents": 4361
+    },
+    "repair_kit": {
+      "ask_cents": 26000,
+      "bid_cents": 19500,
+      "avg_cents": 26145
+    },
+    "hull_plate": {
+      "ask_cents": 16800,
+      "bid_cents": 13400,
+      "avg_cents": 16808
+    },
+    "arc_rods": {
+      "ask_cents": 9300,
+      "bid_cents": 6700,
+      "avg_cents": 9264
+    },
+    "textile": {
+      "ask_cents": 8400,
+      "bid_cents": null,
+      "avg_cents": 5600
+    },
+    "chemical_engine": {
+      "ask_cents": 139000,
+      "bid_cents": null,
+      "avg_cents": 113050
+    },
+    "heavy_repair_kit": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 45500
+    },
+    "fuel_tank": {
+      "ask_cents": 79500,
+      "bid_cents": null,
+      "avg_cents": 71131
+    },
+    "electric_motor": {
+      "ask_cents": 19000,
+      "bid_cents": null,
+      "avg_cents": 16972
+    },
+    "hydraulic_actuator": {
+      "ask_cents": 17000,
+      "bid_cents": null,
+      "avg_cents": 15885
+    },
+    "polymer_housing": {
+      "ask_cents": 7300,
+      "bid_cents": null,
+      "avg_cents": 7392
+    },
+    "pressure_vessel": {
+      "ask_cents": 29000,
+      "bid_cents": null,
+      "avg_cents": 30635
+    },
+    "drill_head": {
+      "ask_cents": 12900,
+      "bid_cents": null,
+      "avg_cents": 12200
+    },
+    "precision_parts": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 47000
+    },
+    "heat_exchanger": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 64500
+    },
+    "magnet_assembly": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 24500
+    },
+    "filtration_unit": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 18500
+    },
+    "robot_arm": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 139000
+    },
+    "turbine": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 371000
+    },
+    "fusion_engine": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 3055000
+    },
+    "research_data": {
+      "ask_cents": 5800,
+      "bid_cents": 5100,
+      "avg_cents": 5900
+    },
+    "copper_wire": {
+      "ask_cents": 3800,
+      "bid_cents": null,
+      "avg_cents": 2978
+    },
+    "circuit_board": {
+      "ask_cents": 12600,
+      "bid_cents": null,
+      "avg_cents": 10456
+    },
+    "optical_lens": {
+      "ask_cents": 6100,
+      "bid_cents": null,
+      "avg_cents": 5622
+    },
+    "solar_panel": {
+      "ask_cents": 19100,
+      "bid_cents": null,
+      "avg_cents": 16317
+    },
+    "data_slate": {
+      "ask_cents": 39000,
+      "bid_cents": null,
+      "avg_cents": 39160
+    },
+    "microchip": {
+      "ask_cents": 61500,
+      "bid_cents": null,
+      "avg_cents": 46500
+    },
+    "sensor": {
+      "ask_cents": 30000,
+      "bid_cents": null,
+      "avg_cents": 24430
+    },
+    "display_panel": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 49500
+    },
+    "comms_unit": {
+      "ask_cents": 55000,
+      "bid_cents": null,
+      "avg_cents": 44442
+    },
+    "data_matrix": {
+      "ask_cents": 252000,
+      "bid_cents": null,
+      "avg_cents": 168000
+    },
+    "data_vault": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 510000
+    },
+    "autopilot": {
+      "ask_cents": 273000,
+      "bid_cents": null,
+      "avg_cents": 173074
+    },
+    "battery": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 54000
+    },
+    "electrical_kit": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 483000
+    },
+    "superconductor": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 169000
+    },
+    "ion_engine": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 1065000
+    },
+    "navigation_computer": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 324000
+    },
+    "automation_controller": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 454000
+    },
+    "quantum_core": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 1710000
+    },
+    "basic_kit": {
+      "ask_cents": 33000,
+      "bid_cents": 24300,
+      "avg_cents": 32031
+    },
+    "light_frame": {
+      "ask_cents": 149000,
+      "bid_cents": 110000,
+      "avg_cents": 147583
+    },
+    "steel_beam": {
+      "ask_cents": 10500,
+      "bid_cents": 7800,
+      "avg_cents": 10433
+    },
+    "standard_kit": {
+      "ask_cents": 37000,
+      "bid_cents": null,
+      "avg_cents": 38332
+    },
+    "cargo_section": {
+      "ask_cents": 157000,
+      "bid_cents": null,
+      "avg_cents": 108082
+    },
+    "habitat_section": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 161000
+    },
+    "structural_frame": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 54348
+    },
+    "shielding": {
+      "ask_cents": 78000,
+      "bid_cents": null,
+      "avg_cents": 23030
+    },
+    "advanced_kit": {
+      "ask_cents": 545000,
+      "bid_cents": null,
+      "avg_cents": 250000
+    },
+    "heavy_frame": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 680000
+    },
+    "life_support_unit": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 121000
+    },
+    "hull_section": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 110000
+    },
+    "reactor_shell": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 491000
+    },
+    "pressure_dome": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 640000
+    },
+    "drive_nacelle": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 251000
+    },
+    "industrial_kit": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 2285000
+    },
+    "elite_kit": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 3555000
+    },
+    "jump_coil": {
+      "ask_cents": null,
+      "bid_cents": null,
+      "avg_cents": 5440000
+    }
+  },
+  "meta": {
+    "tick": 98357,
+    "as_of": "2026-11-29T17:01:31+00:00",
+    "next_tick_at": "2026-11-29T17:02:01+00:00"
+  }
+}
